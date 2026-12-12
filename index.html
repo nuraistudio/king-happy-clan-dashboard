@@ -1936,13 +1936,12 @@ button,a,select,input,textarea,label,[tabindex],[role="button"],[role="option"],
     <div class="view" id="view-attacks" role="tabpanel" aria-label="Attacks">
       
 
-      <!-- ============ CLAN : ভিজিটরের নিজের ক্ল্যান কার্ড (Step 1, 2026-12-12 — শুধু ভিজিটর মোডে অন্য ক্ল্যানের ট্যাগ দিয়ে ঢুকলেই দেখা যায় : War কার্ড দুটোর বদলে এই কার্ডে তার নিজের ক্ল্যানের নাম/লেভেল/ট্যাগ (লাইভ /api/player থেকে) ; ওই ক্ল্যানের War/Members লাইভ তথ্য প্রক্সি দেয় না বলে Members কার্ড নিচে তার "তথ্য পাওয়া যাচ্ছে না" অবস্থাতেই থাকে — KING HAPPY CLAN-এর ডেটা এখানে কখনো বসে না) ============ -->
+      <!-- ============ CLAN : ভিজিটরের নিজের ক্ল্যান কার্ড (2026-12-12 — শুধু ভিজিটর মোডে অন্য ক্ল্যানের ট্যাগ দিয়ে ঢুকলেই দেখা যায় : এই কার্ডে তার নিজের ক্ল্যানের নাম/লেভেল/ট্যাগ (লাইভ /api/player থেকে) ; নিচের War/CWL কার্ড আর Members তালিকাও এখন ওই ক্ল্যানেরই লাইভ ডেটায় চলে (প্রক্সির /api/coc?clanTag=<নিজের ক্ল্যান> থেকে) — KING HAPPY CLAN-এর ডেটা এখানে কখনো বসে না) ============ -->
       <section class="card sg-panel visitor-clan-card" id="visitorClanCard" hidden aria-label="তোমার ক্ল্যান">
         <div class="evtl-head"><span class="lab">Clan</span><span class="evtl-range" id="visitorClanTag"></span></div>
         <div class="evtl-box">
           <div class="visitor-clan-name t" id="visitorClanName"></div>
           <p class="note bn" id="visitorClanMeta" style="margin-top:2px"></p>
-          <p class="note bn" style="margin-top:6px">এই ক্ল্যানের War আর Members-এর লাইভ তথ্য এখনো এই ড্যাশবোর্ডে আসে না — তোমার নিজের ভিলেজের তথ্য Home, Build আর Mine ট্যাবে লাইভ দেখা যাবে।</p>
         </div>
       </section>
 
@@ -2348,13 +2347,13 @@ button,a,select,input,textarea,label,[tabindex],[role="button"],[role="option"],
 /* ============================================================================
    ভিজিটর মোডের লাইভ-সিঙ্ক গার্ড (Step 1 — প্রথম-ভিজিট ট্যাগ এন্ট্রি, 2026-12-12)
    সেভ করা ভিজিটর ট্যাগ (khcVisitorTagV1) থাকলে আর সেই প্লেয়ারের ক্ল্যান
-   KING HAPPY CLAN (#GURQ9QGV) না হলে, প্রক্সির /api/coc আর /api/chain
-   (দুটোই শুধু KING HAPPY CLAN-এর clan ডেটা দেয় — ট্যাগ/ক্ল্যান প্যারামিটার
-   নেয় না, যাচাই করা) এই পেজে আটকে দেওয়া হয় : নইলে ভিজিটরের Clan ট্যাবে
-   তার নিজের ক্ল্যানের বদলে KING HAPPY CLAN-এর Members/War বসে যেত, আর ওই
-   ডেটার উপর চলা localStorage হিসাবগুলোও (contribution/activity) ভরে যেত।
-   আটকানো fetch-এ null JSON ফেরে — লাইভ স্তর সেটা "ডেটা আসেনি" হিসেবেই নেয়,
-   তাই Clan-নির্ভর সব অংশ পেজের নিজের "তথ্য পাওয়া যাচ্ছে না" অবস্থাতেই থাকে।
+   KING HAPPY CLAN (#GURQ9QGV) না হলে, প্রক্সির /api/chain (শুধু KING HAPPY
+   CLAN-এর watcher ডেটা দেয়) এই পেজে আটকে দেওয়া হয়, আর /api/coc-র
+   clanTag-ছাড়া অনুরোধ ভিজিটরের নিজের ক্ল্যানের দিকেই ঘোরানো হয় (প্রক্সি
+   এখন clanTag প্যারামিটার নেয় — যাচাই করা : ?clanTag=<ট্যাগ> দিলে ওই
+   ক্ল্যানেরই clan/war/members আসে) : নইলে ভিজিটরের Clan ট্যাবে তার নিজের
+   ক্ল্যানের বদলে KING HAPPY CLAN-এর Members/War বসে যেত।
+   আটকানো fetch-এ null JSON ফেরে — লাইভ স্তর সেটা "ডেটা আসেনি" হিসেবেই নেয়।
    প্লেয়ারের নিজের ডেটা /api/player দিয়ে আগের মতোই আসে (ওটা আটকানো নয়)।
    Demo / মালিক মোডে (ভিজিটর ট্যাগ নেই) এই গার্ড একদমই চলে না — পেজ হুবহু
    আগের মতোই। ভিজিটরের ক্ল্যান KING HAPPY CLAN হলে গার্ড লাগে না, কারণ
@@ -2371,7 +2370,17 @@ button,a,select,input,textarea,label,[tabindex],[role="button"],[role="option"],
     window.fetch = function(input, init){
       var url = "";
       try { url = (typeof input === "string") ? input : ((input && input.url) || ""); } catch(e){ url = ""; }
-      if(/coc-api-proxy\.vercel\.app\/api\/(coc|chain)(\?|#|$)/.test(url)){
+      /* /api/chain শুধু KING HAPPY CLAN-এর watcher ডেটা দেয় — ভিজিটরের ক্ল্যানে ওটা কখনোই বসে না, আগের মতোই আটকানো থাকে */
+      if(/coc-api-proxy\.vercel\.app\/api\/chain(\?|#|$)/.test(url)){
+        return Promise.resolve(new Response("null", { status: 200, headers: { "Content-Type": "application/json" } }));
+      }
+      /* /api/coc এখন clanTag প্যারামিটার নেয় — ভিজিটরের নিজের ক্ল্যানের ডেটাই আসে। clanTag ছাড়া কোনো /api/coc অনুরোধ এলে (ডিফল্টে KING HAPPY CLAN-এর ডেটা ফিরত) সেটা ভিজিটরের ক্ল্যানের দিকেই ঘুরিয়ে দেওয়া হয়, যাতে অন্য ক্ল্যানের পেজে KING HAPPY CLAN-এর ডেটা কখনো বসতে না পারে; সেভ করা ক্ল্যান জানা না থাকলে অনুরোধটাই আটকে দেওয়া হয় */
+      if(/coc-api-proxy\.vercel\.app\/api\/coc(\?|#|$)/.test(url) && typeof input === "string"){
+        if(url.indexOf("clanTag=") >= 0) return origFetch.call(window, input, init);
+        if(vc && String(vc).toUpperCase() !== "__NONE__"){
+          var sep = url.indexOf("?") >= 0 ? "&" : "?";
+          return origFetch.call(window, url + sep + "clanTag=" + encodeURIComponent(String(vc).toUpperCase()), init);
+        }
         return Promise.resolve(new Response("null", { status: 200, headers: { "Content-Type": "application/json" } }));
       }
       return origFetch.call(window, input, init);
@@ -10156,25 +10165,7 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
         if((chip.getAttribute("data-mxvil") || "home") !== mxVillage){ chip.hidden = true; return; }
         chip.hidden = false;
         var key = chip.getAttribute("data-mxcat");
-        var repName = mxChipRep(key);
-        var icEl = chip.querySelector(".mx-cat-ic");
-        if(icEl && repName && typeof khcLevelImgFor === "function"){
-          /* চিপের ছবি : সিলেক্ট করা অ্যাকাউন্টের বর্তমান Town Hall-এ প্রতিনিধি আইটেমের সর্বোচ্চ লেভেলের লেভেল-ছবি (ব্যবহারকারীর চূড়ান্ত নির্দেশ, 2026-12-09 — গ্লোবাল সর্বোচ্চ নয় : যেমন TH11 অ্যাকাউন্টে Walls চিপে wall-12, wall-20 নয়)। ক্যাপটা metaMaxFor দিয়ে রেন্ডারের সময়ই বের হয় (mxCatState.th = সিলেক্ট করা অ্যাকাউন্টের আসল TH) আর renderMxCards অ্যাকাউন্ট বদলালেও আবার চলে — তাই ছবি হার্ডকোড নয়, অ্যাকাউন্ট বদলালে TH অনুযায়ী নিজে থেকেই বদলে যায়। ঠিক ওই লেভেলের রেন্ডার না থাকলে (যেমন Blacksmith-এর জোড় লেভেলগুলোর রেন্ডার নেই) ক্যাপের নিচের সবচেয়ে উঁচু উপলব্ধ লেভেলের ছবিটাই; তাও না থাকলে চিপের আগের ছবিই থাকে */
-          var repCur = 0;
-          for(var rpi = 0; rpi < allItems.length; rpi++){ if(allItems[rpi].name === repName){ repCur = allItems[rpi].lvl || 0; break; } }
-          var repMax = (typeof metaMaxFor === "function") ? metaMaxFor(repName, mxCatState.th || 0, repCur) : null;
-          /* Builder Base-এর চিপের ছবির ক্যাপও BH অনুযায়ীই (mxBbCapFor — percentage-এর হুবহু একই নিয়ম, BH10-এর গ্লোবাল Max নয়) */
-          if(mxVillage === "builder"){
-            var repBbCap = mxBbCapFor(repName, mxCatState.th || 0);
-            if(repBbCap !== null && repBbCap > 0) repMax = Math.max(repBbCap, repCur);
-          }
-          var thImg = null;
-          if(repMax){
-            thImg = khcLevelImgFor(repName, repMax);
-            for(var dl = repMax - 1; !thImg && dl >= 1; dl--) thImg = khcLevelImgFor(repName, dl);
-          }
-          if(thImg && icEl.getAttribute("src") !== thImg) icEl.src = thImg;
-        }
+        /* চিপের ছবি কখনোই JS দিয়ে বদলানো হয় না (লাইভ-যাচাই ফিক্স, 2026-12-12) : আগে এখানে khcLevelImgFor দিয়ে assets/lvl/<name>-<level>.webp পথ বানিয়ে src বসানো হতো — ওই lvl/ ফোল্ডারটা exported/live বিল্ডে থাকে না বলে লাইভে সব চিপের ছবি ভাঙা (broken-image) দেখাত, Space-এ ফোল্ডারটা থাকায় সেখানে ঠিক দেখাত। এখন প্রতিটা চিপের আইকন HTML-এই literal top-level assets/ পথে বসানো থাকে (Home: builders-hut / wall / hero-hall / laboratory / blacksmith / helper-hut; Builder Base: bb-builder-barracks / crusher / battle-machine / bb-gem-mine — সবই top-level assets/-এ আসল ফাইল) আর এই রেন্ডার সেটা হুবহু রেখে দেয় — তাই Space আর live/exported বিল্ডে চিপের ছবি হুবহু একই আর সবসময় লোড হয় */
         /* চিপের percentage-ও নৌকার "done" লাইনের হুবহু একই নিয়মে (mxVillagePct-এর byCat — প্রতিটা আইটেম একটা করে ওজন, unlock হওয়া না-বানানো আইটেম 0, Builder Base-এ BH অনুযায়ী cap, 0–100 clamp); Data Export বসানো না থাকলে percentage-এর বদলে "—", ফিলও থাকে না */
         var pct = (mxPctData.byCat[key] !== undefined) ? mxPctData.byCat[key] : 0;
         var pctEl = chip.querySelector(".mx-cat-pct");
@@ -13022,9 +13013,11 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
     function applyNoWar(data){
       /* সিজন ended হয়ে CWL war-গুলো payload থেকে সরে গেলেও (বা CWL-ই payload-এ না থাকলে) পরের War-এর অপেক্ষাই দেখায় : বক্সে 0 + "War প্রস্তুতি বাকি", নিচের লাইনে শুধু "War প্রস্তুতি এখনো শুরু হয়নি"। শুধু সাইন-আপ/ম্যাচিং চলাকালে (cwl.state preparation/inWar কিন্তু war এখনো আসেনি) আসল শুরুর মুহূর্ত জানা নেই বলে আগের নিরপেক্ষ অবস্থাই থাকে — বানানো কাউন্টডাউন বসে না */
       var cwlStateNW = data && data.cwl ? data.cwl.state : null;
+      /* ভিজিটরের অন্য ক্ল্যানের payload : KING HAPPY CLAN-এর বেক করা শেষ-CWL কার্ড (applyLastCwlCard) এখানে কখনো বসে না — ওই ক্ল্যানের নিজের কোনো War না থাকলে কার্ড নিরপেক্ষ অবস্থাতেই থাকে */
+      var nwOtherClan = !!(data && data.clan && data.clan.tag && String(data.clan.tag).toUpperCase() !== KHC_CLAN_TAG && khcVisitorOtherClanTag());
       if(cwlStateNW !== "preparation" && cwlStateNW !== "inWar"){
         /* War কার্ডটা খালি থাকে না : শেষ জানা CWL অবস্থাটাই আগের পূর্ণ রূপে দেখায় (applyLastCwlCard) — Home-এর অংশ (applyCwlLeagueUpcoming) হুবহু আগের মতোই থাকে */
-        applyLastCwlCard();
+        if(!nwOtherClan) applyLastCwlCard();
         if(typeof khcTlSet === "function") khcTlSet("war", 0, 0);
         applyCwlLeagueUpcoming();
         return;
@@ -13033,8 +13026,8 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
       setWarMode("regular");
       var wPhaseNW = document.querySelector("#view-home .attack-cards .acard.tile-ended, #view-home .attack-cards .acard.tile-league");
       if(wPhaseNW) setTileState(0, false, false);
-      /* War কার্ডে এখানেও শেষ জানা CWL অবস্থাটাই আগের পূর্ণ রূপে থাকে — কার্ড খালি/পাতলা হয় না */
-      applyLastCwlCard();
+      /* War কার্ডে এখানেও শেষ জানা CWL অবস্থাটাই আগের পূর্ণ রূপে থাকে — কার্ড খালি/পাতলা হয় না (ভিজিটরের অন্য ক্ল্যানে এই বেক করা KHC কার্ড বসে না) */
+      if(!nwOtherClan) applyLastCwlCard();
       /* Home-এর War সারির সংখ্যাও এই অবস্থায় স্পষ্ট 0/2-ই থাকে (ব্যবহারকারীর নির্দেশ, 2026-12-12) — আগের অবস্থার সংখ্যা (যেমন শেষ CWL রাউন্ডের 1/1) বা শুরুর dash (–) যেন আটকে না থাকে */
       setHomeRowZero(homeAttackRows()[0], "War Attacks", 2);
       warSmallStaticText = null;
@@ -13664,8 +13657,8 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
           }
         }
         if(!warHandled) applyNoWar(data);
-        /* Clan ট্যাবের War কার্ডটা প্রতি সিঙ্কেই শেষ CWL অবস্থাতে পিন হয়ে যায় (ব্যবহারকারীর নির্দেশ, 2026-12-12 — pinClanWarCard-এর নোট দেখো) : উপরের war-শাখা Home-এর টাইল/সারি আগের লাইভ নিয়মেই বসায়, কিন্তু Clan কার্ডটা Regular War-এর নতুন pairing/score-এ বদলায় না — সবসময় প্রথম স্ক্রিনশটের রূপটাই (Round 7, 28–10, Hello Kitty + তার ব্যাজ, কোনো ফলের লাইন নয়) থাকে */
-        pinClanWarCard();
+        /* Clan ট্যাবের War কার্ডটা প্রতি সিঙ্কেই শেষ CWL অবস্থাতে পিন হয়ে যায় (ব্যবহারকারীর নির্দেশ, 2026-12-12 — pinClanWarCard-এর নোট দেখো) : উপরের war-শাখা Home-এর টাইল/সারি আগের লাইভ নিয়মেই বসায়, কিন্তু Clan কার্ডটা Regular War-এর নতুন pairing/score-এ বদলায় না — সবসময় প্রথম স্ক্রিনশটের রূপটাই (Round 7, 28–10, Hello Kitty + তার ব্যাজ, কোনো ফলের লাইন নয়) থাকে। ভিজিটরের অন্য ক্ল্যানের payload এলে পিনটা বসে না — ওটা KING HAPPY CLAN-এরই কার্ড; ভিজিটরের কার্ডে উপরের war-শাখার বসানো তার নিজের ক্ল্যানের War/CWL রূপটাই থাকে */
+        if(!(data.clan && data.clan.tag && String(data.clan.tag).toUpperCase() !== KHC_CLAN_TAG && khcVisitorOtherClanTag())) pinClanWarCard();
         /* সোয়াইপ জোড়ার দ্বিতীয় কার্ডে চলতি Regular War-এর লাইভ রূপ (renderWarCard2) : পিন করা প্রথম কার্ডে হাত পড়ে না — দ্বিতীয় কার্ডটা এই payload-এর data.war থেকেই প্রতি সিঙ্কে তাজা হয়, Regular War না থাকলে কার্ডটাই থাকে না */
         try { renderWarCard2(data.war); } catch(e){}
       } catch(e){}
@@ -13691,14 +13684,32 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
       try { khcRefreshRemPop(); } catch(e){}
     }
 
+    /* ভিজিটর মোডে অন্য ক্ল্যানের সেভ করা ক্ল্যান-ট্যাগ (khcVisitorClanV1) — থাকলে আর KING HAPPY CLAN না হলে লাইভ সিঙ্ক ওই ক্ল্যানের ডেটাই আনে; মালিক/Demo মোডে (ভিজিটর ট্যাগ নেই) null — আচরণ হুবহু আগের মতো */
+    function khcVisitorOtherClanTag(){
+      try {
+        var vt = localStorage.getItem("khcVisitorTagV1");
+        if(!vt) return null;
+        var vc = localStorage.getItem("khcVisitorClanV1");
+        if(!vc) return null;
+        vc = String(vc).toUpperCase();
+        if(!vc || vc === "__NONE__" || vc === KHC_CLAN_TAG) return null;
+        return vc;
+      } catch(e){ return null; }
+    }
     function fetchLive(){
       try {
         if(typeof fetch !== "function") return;
         var url = COC_PROXY_URL;
         /* বেছে-নেওয়া অ্যাকাউন্টের context : ট্যাগটা query-তে (শুধু http(s) URL-এ) */
         if(/^https?:\/\//i.test(url)){
-          var tag = curTag();
-          if(tag) url += (url.indexOf("?") >= 0 ? "&" : "?") + "tag=" + encodeURIComponent(tag);
+          var vClan = khcVisitorOtherClanTag();
+          if(vClan){
+            /* ভিজিটরের নিজের ক্ল্যান : প্রক্সির clanTag প্যারামিটারেই ওই ক্ল্যানের clan/war/members আসে — ডিফল্ট (KING HAPPY CLAN) ডেটা এখানে আসে না */
+            url += (url.indexOf("?") >= 0 ? "&" : "?") + "clanTag=" + encodeURIComponent(vClan);
+          } else {
+            var tag = curTag();
+            if(tag) url += (url.indexOf("?") >= 0 ? "&" : "?") + "tag=" + encodeURIComponent(tag);
+          }
         }
         var opts = { method: "GET", cache: "no-store" };
         var ctrl = null, timer = null;
@@ -13757,6 +13768,8 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
     var khcChainFetching = false;
     function fetchChain(){
       try {
+        /* /api/chain-এর watcher ডেটা শুধু KING HAPPY CLAN-এর — ভিজিটরের অন্য ক্ল্যানে এটা আনা বা তার contribution chain/time-এ বসানো হয় না */
+        if(khcVisitorOtherClanTag()) return;
         if(typeof fetch !== "function" || document.hidden || khcChainFetching) return;
         khcChainFetching = true;
         var opts = { method: "GET", cache: "no-store" };
@@ -13795,7 +13808,8 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
     });
     khcChainSyncStart();
     /* ---------- Clan ট্যাবের War কার্ডটা বুটেই আগের পূর্ণ রূপে বসে (ব্যবহারকারীর নির্দেশ, 2026-12-12) : আগে কার্ডের পুরো রূপটা (উপরে Info + ৭ রাউন্ডের ফোটা, দুই কোনায় ব্যাজ, বড় স্কোর, দুই clan-এর নাম, নিচে ফলের লাইন, ডান মাথায় Upcoming) শুধু প্রথম লাইভ সিঙ্কের war-শাখা শেষ হলেই বসত — সিঙ্ক দেরি হলে / প্রক্সি উত্তর না দিলে / war-শাখায় কোনো সমস্যা হলে কার্ডটা পাতলা খালি ember বার হয়ে পড়ে থাকত (ব্যবহারকারীর পাঠানো স্ক্রিনশটে হুবহু এই অবস্থাটাই ছিল, Members তালিকা ঠিকঠাক এলেও)। এখন পেজ খোলার মুহূর্তেই শেষ জানা CWL অবস্থাটা (applyLastCwlCard — শেষ লাইভ payload-এর হুবহু চূড়ান্ত রূপ) কার্ডে বসে যায়, আর কার্ডের Upcoming কাউন্টডাউনটাও applyCwlLeagueUpcoming-এর টিক-অবস্থাতেই বাঁধা থাকে (পরের সাইন-আপ পর্যন্ত "CWL Upcoming" + কাউন্টডাউন) — তবে ওই ফাংশনের Home-ছোঁয়া অংশগুলো (setWarMode / টাইলের সাজ / Home-এর সারি) এখানে ডাকা হয় না, Home বুটে যেমন ছিল তেমনই থাকে। লাইভ সিঙ্ক এলেই applyLive আসল অবস্থা দিয়ে পুরোটা আবার বসিয়ে দেয় — চলতি War/CWL থাকলে সেটাই, না থাকলে এই একই শেষ-জানা রূপটাই (applyNoWar-ও applyLastCwlCard-ই ডাকে) ---------- */
-    try { applyLastCwlCard(); } catch(e){}
+    /* ভিজিটরের অন্য ক্ল্যানে বুটের এই বেক করা KING HAPPY CLAN কার্ডটা বসে না — তার কার্ড প্রথম clanTag সিঙ্কেই নিজের ক্ল্যানের রূপ পায় */
+    try { if(!khcVisitorOtherClanTag()) applyLastCwlCard(); } catch(e){}
     try {
       var khcBootSignup = nextCwlSignupMs(Date.now());
       var khcBootSd = new Date(khcBootSignup);
@@ -14770,7 +14784,8 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
     var clan = (p && p.clan && p.clan.tag) ? p.clan : null;
     var clanTag = clan ? String(clan.tag).toUpperCase() : "";
     if(clanTag === KHC_CLAN_TAG) return; /* নিজের ক্ল্যানই KING HAPPY CLAN — Clan ট্যাব লাইভ ডেটাতেই চলে, কিছু বদলায় না */
-    if(swipe) swipe.style.display = "none";
+    /* ক্ল্যান থাকলে War সোয়াইপটা আড়াল হয় না — ওখানেই এখন এই ক্ল্যানের নিজের War/CWL কার্ড বসে (/api/coc?clanTag= সিঙ্কে); শুধু ক্ল্যান না থাকলেই সোয়াইপটা থাকে না */
+    if(swipe && !clan) swipe.style.display = "none";
     if(!card) return;
     if(clan){
       setText("visitorClanName", clan.name || "");
@@ -14787,18 +14802,16 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
     setupTagMenuItem();
     fetchPlayer(vTag).then(function(r){
       if(!r.player){
-        /* লাইভ তথ্য এল না (অফলাইন) : সেভ করা ক্ল্যান KING HAPPY CLAN না হলেই War কার্ড আড়াল থাকে — হেডার পরের লোডে ঠিক হবে */
-        var savedClan = lsGet(K_CLAN);
-        if(savedClan !== KHC_CLAN_TAG){ var swipe = el("warSwipe"); if(swipe) swipe.style.display = "none"; }
+        /* লাইভ তথ্য এল না (অফলাইন) : War কার্ড আড়াল হয় না — নিয়মিত clanTag সিঙ্ক (khcFetchLive) নিজে থেকেই ওই ক্ল্যানের ডেটা আবার আনবে; হেডার পরের লোডে ঠিক হবে */
         return;
       }
       var p = r.player;
       if(p.clan && p.clan.tag) lsSet(K_CLAN, String(p.clan.tag).toUpperCase());
       paintVisitorHeader(p);
       paintVisitorClan(p);
-      /* হেডারে নিজের ট্যাগ বসার পরেই পেজের নিজের লাইভ পাইপলাইনগুলো আবার ডাকা হয় — প্লেয়ার লেভেল (Home/Build/Mine) এই ট্যাগ দিয়েই আসে; ক্ল্যান KING HAPPY CLAN হলে clan সিঙ্কও এই ট্যাগের context-এ আবার বসে */
+      /* হেডারে নিজের ট্যাগ বসার পরেই পেজের নিজের লাইভ পাইপলাইনগুলো আবার ডাকা হয় — প্লেয়ার লেভেল (Home/Build/Mine) এই ট্যাগ দিয়েই আসে; clan সিঙ্কও এখন সব ক্ল্যানেই চলে : fetchLive ভিজিটরের সেভ করা ক্ল্যান-ট্যাগ দিয়ে /api/coc?clanTag=… ডাকে, তাই অন্য ক্ল্যানের Clan ট্যাবেও তার নিজের War/CWL/Members-ই বসে (KING HAPPY CLAN হলে আগের ডিফল্ট পথই) */
       if(typeof window.khcFetchPlayerLevels === "function"){ try { window.khcFetchPlayerLevels(); } catch(e){} }
-      if(p.clan && String(p.clan.tag).toUpperCase() === KHC_CLAN_TAG && typeof window.khcFetchLive === "function"){ try { window.khcFetchLive(); } catch(e){} }
+      if(typeof window.khcFetchLive === "function"){ try { window.khcFetchLive(); } catch(e){} }
     });
   }
 
