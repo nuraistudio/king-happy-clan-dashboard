@@ -122,6 +122,9 @@ header .tag-row{display:flex;align-items:center;gap:4px;margin-top:3px}
 .copy-tag.ok .ic-copy{display:none}
 .copy-tag.ok .ic-check{display:block}
 .copy-tag:focus-visible{outline:none}
+/* ---------- Demo লেবেল (Work 2, 2026-12-12) : Demo মোডে থাকলে হেডারে নামের নিচের ট্যাগ-লাইনে সোনালি "Demo" পিল — কোন ভিলেজ দেখা যাচ্ছে সেটা যেন সবসময় পরিষ্কার থাকে; দেখানো/লুকানো এন্ট্রি স্ক্রিপ্টের paintDemoBadge করে (শুধু Demo বেছে নেওয়া থাকলেই) ---------- */
+.demo-badge{flex:none;font-family:"Clash Bold","Clash","Hind Siliguri",sans-serif;font-size:10.5px;letter-spacing:.6px;color:var(--gold-text);background:linear-gradient(#ffe27a,#f5b52e 55%,#e79a1e);border-radius:6px;padding:2px 7px;line-height:1.3;margin-left:2px;text-shadow:none}
+.demo-badge[hidden]{display:none}
 /* ---------- Header menu : গোল (বৃত্ত) বাটন — আগে ক্যাপসুল আকারে বাঁয়ে King-এর মুখ আর ডানে দুই দাগ ছিল; ব্যবহারকারীর নির্দেশে King আইকনটা পুরোপুরি সরিয়ে দেওয়া হয়েছে — এখন শুধু একটা গোল বাটন, ভেতরে মাঝখানে শুধু সাদা দুই দাগের (=) মেনু আইকন। ব্যাকগ্রাউন্ড আগের ক্যাপসুলেরই গাঢ় ফ্ল্যাট গ্রেডিয়েন্ট (#6b4325 → #5c361e → #52301b) — কোনো স্ট্রোক/বর্ডার নেই, বাইরের শ্যাডো নেই; ভেতরের সলিড ইনার শ্যাডো (সব ব্লার 0) আগের মতোই আছে যাতে বাটনটা 3D লাগে। বৃত্তটা আগের ক্যাপসুলের উচ্চতার (54px) চেয়ে একটু বড় — 58px ব্যাস, উপর-নিচসহ সবদিকেই সমান গোল। মেনু প্যানেল খুললে (aria-expanded=true) দুটো লাইন ঘুরে ক্রস (×) হয়ে যায়, বন্ধ হলে আবার দুটো লাইন ফিরে আসে; ক্লিক করলে নিচে ড্রপডাউন মেনু খোলে ---------- */
 .menu-wrap{margin-left:auto;flex:none;position:static}
 .menu-btn{
@@ -1890,7 +1893,11 @@ button,a,select,input,textarea,label,[tabindex],[role="button"],[role="option"],
     <div class="title-block">
       <h1 class="t" id="playerName">★NUR★</h1>
       <small class="sub"><span id="playerTh">Town Hall 8</span></small>
-      <small class="tag-row"><span class="clan-tag" id="playerTag">#R9C982VRL</span><button type="button" class="copy-tag" id="copyTagBtn" aria-label="ট্যাগ কপি করো"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></button></small>
+      <small class="tag-row"><span class="clan-tag" id="playerTag">#R9C982VRL</span><button type="button" class="copy-tag" id="copyTagBtn" aria-label="ট্যাগ কপি করো"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></button><span class="demo-badge" id="demoBadge" hidden>Demo</span></small>
+    </div>
+    <div class="profile-capsule" id="profileCapsule" aria-label="প্রোফাইল">
+      <span class="pc-avatar" id="pcAvatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+      <span class="pc-name" id="pcName" hidden></span>
     </div>
     <div class="menu-wrap">
       <button type="button" class="menu-btn" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="menuDrop" aria-label="মেনু খোলো">
@@ -1907,6 +1914,11 @@ button,a,select,input,textarea,label,[tabindex],[role="button"],[role="option"],
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.4" fill="currentColor" stroke="none"/></svg>
             <span class="lab-bn">আমার ট্যাগ</span><span class="lab-en t">My Tag</span>
             <span class="mi-acct-name" id="miTagCur"></span>
+          </button>
+          <button type="button" class="menu-item" id="miProfile" role="menuitem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+            <span class="mi-profile-main"><span class="lab-bn">প্রোফাইল</span><span class="lab-en t">Profile</span><span class="mi-profile-sub bn" id="miProfileSub" hidden></span></span>
+            <span class="mi-acct-name" id="miProfileState">Login</span>
           </button>
           <button type="button" class="menu-item" id="miLang" role="menuitem" aria-haspopup="dialog">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9Z"/></svg>
@@ -1939,6 +1951,10 @@ button,a,select,input,textarea,label,[tabindex],[role="button"],[role="option"],
           <button type="button" class="menu-item" id="miAbout" role="menuitem">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
             <span class="lab-bn">অ্যাপ সম্পর্কে</span><span class="lab-en t">About the App</span>
+          </button>
+          <button type="button" class="menu-item" id="miGuide" role="menuitem" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8Z"/></svg>
+            <span class="lab-bn">গাইড ও সাহায্য</span><span class="lab-en t">Guide &amp; FAQ</span>
           </button>
         </div>
       </div>
@@ -2303,7 +2319,7 @@ button,a,select,input,textarea,label,[tabindex],[role="button"],[role="option"],
   <div class="type-pop-overlay" id="exportPop" hidden>
     <div class="type-pop" role="dialog" aria-modal="true" aria-label="Data Export">
       <div class="type-pop-inner">
-        <div class="export-acct"><img class="export-acct-img" id="exportAcctImg" src="assets/5d359ee9187d.webp" alt="Town Hall 8" width="801" height="923" /><div class="export-acct-txt"><span class="export-acct-namerow"><span class="export-acct-name t" id="exportAcctName">★NUR★</span><a class="export-open" id="exportOpenSettings" href="https://link.clashofclans.com/en?action=OpenMoreSettings" target="_blank" rel="noopener" aria-label="গেমের Data Export কপি করার জায়গায় যাও" title="Data Export কপি করার জায়গায় যাও"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></a></span><span class="export-acct-time bn" id="exportAcctTime"></span></div></div>
+        <div class="export-acct"><img class="export-acct-img" id="exportAcctImg" src="assets/5d359ee9187d.webp" alt="Town Hall 8" width="801" height="923" /><div class="export-acct-txt"><span class="export-acct-namerow"><span class="export-acct-name t" id="exportAcctName">★NUR★</span><span class="demo-badge" id="demoBadgeExport" hidden>Demo</span><a class="export-open" id="exportOpenSettings" href="https://link.clashofclans.com/en?action=OpenMoreSettings" target="_blank" rel="noopener" aria-label="গেমের Data Export কপি করার জায়গায় যাও" title="Data Export কপি করার জায়গায় যাও"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></a></span><span class="export-acct-time bn" id="exportAcctTime"></span></div></div>
         <p class="pop-text bn">গেমের <span class="t">Settings → More Settings → Data Export</span> থেকে পুরো লেখাটা <span class="export-copy-word">কপি<svg class="export-copy-hint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span> করে নিচের বাটনে ক্লিক করলেই সরাসরি বসে সেভ হয়ে যাবে।</p>
         <textarea class="pop-area" id="exportText" rows="6" style="display:none" placeholder="Data Export-এর লেখা এখানে বসাও…"></textarea>
         <p class="pop-status bn" id="exportStatus" role="status"></p>
@@ -2320,7 +2336,7 @@ button,a,select,input,textarea,label,[tabindex],[role="button"],[role="option"],
         <p class="pop-text bn">তোমার গ্রাম, <span class="t">War</span> আর <span class="t">Raid</span>-এর সব খবর এক জায়গায় দেখার ড্যাশবোর্ড।</p>
         <div class="kv" style="margin-top:8px"><span>Clan</span><span class="t">KING HAPPY CLAN</span></div>
         <div class="kv"><span>Clan Tag</span><span>#GURQ9QGV</span></div>
-        <div class="kv"><span>Player</span><span class="t"><span id="aboutPlayer">★NUR★</span> · <span id="aboutTh">TH 8</span></span></div>
+        <div class="kv"><span>Player</span><span class="t"><span id="aboutPlayer">★NUR★</span> · <span id="aboutTh">TH 8</span> <span class="demo-badge" id="demoBadgeAbout" hidden>Demo</span></span></div>
       </div>
     </div>
   </div>
@@ -2356,6 +2372,67 @@ button,a,select,input,textarea,label,[tabindex],[role="button"],[role="option"],
             <span class="acct-opt-th t" hidden></span>
           </button>
         </div>
+      </div>
+    </div>
+  </div>
+
+<style>
+/* ---------- গাইডেড ট্যুর + Guide & FAQ (Work 2, 2026-12-12) : সাজ শুধু নতুন অংশগুলোর — ডার্ক ওভারলে টার্গেটের চারপাশে (hole-এর বিশাল box-shadow), কমলা আউটলাইন, হলুদ লাফানো তীর, আর গেম-প্যানেলের রঙেই বক্তৃতা-বাবল; বাটনগুলো অ্যাপেরই লাল (Skip) / সবুজ (Continue) / নিরপেক্ষ (Back) ধাঁচে ---------- */
+.guide-q{font-family:"Clash Bold","Clash","Hind Siliguri",sans-serif;font-size:15.5px;color:var(--gold-pale);margin-top:13px;line-height:1.35}
+.guide-a{font-family:"Hind Siliguri",sans-serif;font-size:14px;font-weight:600;color:var(--mute);line-height:1.55;margin-top:3px}
+#tourLayer{position:fixed;inset:0;z-index:400}
+#tourLayer[hidden]{display:none}
+#tourLayer.no-target{background:rgba(8,4,2,.85)}
+.tour-hole{position:absolute;border:3px solid #ff8c1a;border-radius:14px;box-shadow:0 0 0 9999px rgba(8,4,2,.85);pointer-events:none;transition:left .25s ease,top .25s ease,width .25s ease,height .25s ease}
+#tourLayer.no-target .tour-hole{display:none}
+.tour-arrow{position:absolute;width:54px;height:54px;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.55));transition:left .25s ease,top .25s ease;animation:tourBounce .65s ease-in-out infinite alternate}
+.tour-arrow svg{width:100%;height:100%;display:block}
+@keyframes tourBounce{from{transform:translateY(0)}to{transform:translateY(-11px)}}
+.tour-arrow.down{animation-name:tourBounceDown}
+@keyframes tourBounceDown{from{transform:rotate(180deg) translateY(0)}to{transform:rotate(180deg) translateY(-11px)}}
+@media(prefers-reduced-motion:reduce){.tour-arrow{animation:none}.tour-hole{transition:none}}
+.tour-bubble{position:absolute;width:min(92vw,360px);background:linear-gradient(#3a2b1c,#2e2114);border:2px solid var(--gold-2);border-radius:16px;box-shadow:0 14px 30px rgba(0,0,0,.6), inset 0 2px 0 rgba(255,255,255,.1);padding:14px;color:#fff;transition:left .25s ease,top .25s ease}
+.tour-txt{font-family:"Hind Siliguri",sans-serif;font-size:15.5px;font-weight:600;line-height:1.55;color:#fff}
+.tour-ctl{display:flex;align-items:center;gap:8px;margin-top:12px}
+.tour-count{margin-right:auto;font-family:"Clash Bold","Clash",sans-serif;font-size:13px;color:var(--gold-pale);white-space:nowrap}
+.tour-btn{border:2px solid;border-radius:11px;font-family:"Clash Bold","Clash","Hind Siliguri",sans-serif;font-size:14px;line-height:1.2;padding:8px 13px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .08s ease;white-space:nowrap}
+.tour-btn:active{transform:translateY(2px)}
+.tour-btn:focus,.tour-btn:focus-visible{outline:none}
+.tour-back{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#fff}
+.tour-back[disabled]{opacity:.35;cursor:default}
+.tour-skip{background:linear-gradient(#e05a4a,#c23a28 55%,#a82c1c);border-color:#ff9a8a;color:#fff;box-shadow:0 3px 0 #6e1a0e}
+.tour-next{background:linear-gradient(#7fd84a,#4aa621 55%,#3a8a14);border-color:#c8f3a6;color:#fff;box-shadow:0 3px 0 var(--green-dark)}
+</style>
+  <!-- ============ MENU : GUIDE & FAQ POPUP (Work 2, 2026-12-12 — গেম প্যানেল স্টাইল; মেনুর "গাইড ও সাহায্য" থেকে খোলে, ভেতরের বাটন থেকে গাইডেড ট্যুর আবার চালানো যায়; চালনার JS একদম নিচের ট্যুর স্ক্রিপ্টে) ============ -->
+  <div class="type-pop-overlay" id="guidePop" hidden>
+    <div class="type-pop" role="dialog" aria-modal="true" aria-label="Guide ও FAQ">
+      <div class="type-pop-inner">
+        <div class="pop-title t">Guide &amp; FAQ</div>
+        <div class="guide-q bn">Player Tag কোথায় পাবো?</div>
+        <p class="guide-a bn">গেমে ঢুকে উপরে বামে নিজের নামে চাপ দাও — প্রোফাইলে নামের নিচেই ট্যাগটা থাকে (# দিয়ে শুরু)। ট্যাগে চাপ দিলেই কপি হয়ে যায়, তারপর এখানে এন্ট্রিতে পেস্ট করলেই হবে।</p>
+        <div class="guide-q bn">Login করা লাগবেই কি?</div>
+        <p class="guide-a bn">না। শুধু ট্যাগ দিলেই তোমার ড্যাশবোর্ড খুলবে। Login করে রাখলে সুবিধা একটাই — অন্য ডিভাইসে লগইন করলেও একই ড্যাশবোর্ড পাবে, ট্যাগ আবার দিতে হবে না।</p>
+        <div class="guide-q bn">Data Export কিভাবে দেব?</div>
+        <p class="guide-a bn">গেমের <span class="t">Settings → More Settings → Data Export</span> থেকে পুরো লেখাটা কপি করো। তারপর এখানে উপরের Town Hall-এর ছবিতে চাপ দিয়ে পপআপে <span class="t">Import and Save</span> চাপলেই লেখাটা বসে সেভ হয়ে যাবে।</p>
+        <div class="guide-q bn">Data কতটা fresh থাকে?</div>
+        <p class="guide-a bn">War, CWL আর Members-এর তথ্য লাইভ আসে — পেজ খুললেই তাজা। Build আর Mine-এর লেভেল শেষ Data Export অনুযায়ী থাকে, তাই নতুন আপগ্রেড শুরু হলেই আবার Export দিয়ে দাও।</p>
+        <button type="button" class="btn gold" id="guideTourBtn" style="margin-top:14px"><span class="t">গাইডেড ট্যুর আবার দেখো</span></button>
+        <button type="button" class="entry-close bn" id="guideCloseBtn">বন্ধ করো</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ গাইডেড ট্যুরের স্তর (Work 2, 2026-12-12) : ডার্ক ওভারলে + কমলা আউটলাইনের hole + হলুদ লাফানো তীর + বক্তৃতা-বাবল (Back / Skip / Continue + ধাপ-গণনা) — চালনার JS একদম নিচের ট্যুর স্ক্রিপ্টে ============ -->
+  <div id="tourLayer" hidden>
+    <div class="tour-hole" id="tourHole" aria-hidden="true"></div>
+    <div class="tour-arrow" id="tourArrow" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 4 43 25H31v19H17V25H5Z" fill="#ffd21f" stroke="#7a4d00" stroke-width="3" stroke-linejoin="round"/></svg></div>
+    <div class="tour-bubble" id="tourBubble" role="dialog" aria-label="গাইডেড ট্যুর">
+      <p class="tour-txt" id="tourTxt"></p>
+      <div class="tour-ctl">
+        <span class="tour-count" id="tourCount"></span>
+        <button type="button" class="tour-btn tour-back" id="tourBack">পেছনে</button>
+        <button type="button" class="tour-btn tour-skip" id="tourSkip">Skip</button>
+        <button type="button" class="tour-btn tour-next" id="tourNext">Continue</button>
       </div>
     </div>
   </div>
@@ -7850,6 +7927,8 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
       map.lastTag = owner;
       saveExportMap(map);
       khcActiveTag = owner;
+      /* ইমেইল লগইন থাকলে এই Export-টা ওই ব্যবহারকারীর প্রোফাইলেও সেভ হয় (পেজ-শেষের auth অংশের হুক — লগইন না থাকলে কিছুই হয় না, আচরণ হুবহু আগের মতো) */
+      if(window.khcAuthOnExportSaved){ try { window.khcAuthOnExportSaved(owner, map.slots[owner]); } catch(e){} }
     }
     function restoreSavedExport(){
       var map = loadExportMap();
@@ -8055,6 +8134,8 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
       khcTickAll();
       if(window.khcFetchLive) window.khcFetchLive();
       if(window.khcFetchPlayerLevels) window.khcFetchPlayerLevels();
+      /* ইমেইল লগইন থাকলে অ্যাকাউন্ট/ট্যাগ বদলটা প্রোফাইলেও সেভ হয় (পেজ-শেষের auth অংশের হুক — লগইন না থাকলে কিছুই হয় না) */
+      if(window.khcAuthOnAcctSwitched){ try { window.khcAuthOnAcctSwitched(khcActiveTag); } catch(e){} }
     }
     /* ---------- Export বসানোর আগের Builder সারি (পেজের প্রাথমিক সারিগুলো) : সারিতে দেখানো সময়টাই নোঙর হয় (পেজ খোলার মুহূর্ত + দেখানো সময়), তাই ওই সময়গুলোও একই khcTickAll-এ প্রতি সেকেন্ডে নামতে থাকে, আর বারটা একই আসল সূত্রে বসে — (মোট − বাকি)/মোট, মোট সময় TOTAL_TIME থেকে। মোট সময় জানা না থাকলে বারটা সরিয়ে দেওয়া হয়, ভুয়া শতাংশ থাকে না ---------- */
     function parseShownTime(txt){
@@ -14663,8 +14744,27 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
 .entry-close{display:block;margin:2px auto 0;background:none;border:0;color:#fff;font-family:"Hind Siliguri",sans-serif;font-weight:700;font-size:14px;line-height:1.4;padding:8px 14px;cursor:pointer;opacity:.85}
 .entry-close[hidden]{display:none}
 .entry-demo[hidden]{display:none}
+/* ---------- ইমেইল লগইন (Work 1, 2026-12-12) : লগইন পপআপ, হেডারের প্রোফাইল ক্যাপসুল আর মেনুর প্রোফাইল সারি — সাজ সবই বিদ্যমান ডিজাইনের (এন্ট্রি কার্ডের ইনপুট/বাটন, পুরনো মেনু-ক্যাপসুলের গাঢ় গ্রেডিয়েন্ট) ---------- */
+#loginPop .type-pop{max-width:520px}
+.login-form{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.login-lab{font-size:13.5px;font-weight:700;color:var(--gold-pale);line-height:1.3}
+.login-input{text-transform:none;letter-spacing:0}
+.login-form .btn{min-height:48px;font-size:16px;margin-top:6px}
+.login-form .btn[disabled]{opacity:.6;cursor:wait}
+.mi-profile-main{display:flex;flex-direction:column;gap:1px;min-width:0}
+.mi-profile-sub{font-size:12px;font-weight:600;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px}
+.mi-profile-sub[hidden]{display:none}
+.profile-capsule{flex:none;display:flex;align-items:center;gap:7px;max-width:148px;padding:5px 11px 5px 5px;border-radius:999px;background:linear-gradient(180deg,#6b4325 0%,#5c361e 42%,#52301b 100%);box-shadow:inset 0 3px 0 rgba(0,0,0,.38), inset 0 -2px 0 rgba(255,235,200,.15), inset 3px 0 0 rgba(0,0,0,.2), inset -3px 0 0 rgba(0,0,0,.2)}
+.profile-capsule.no-name{padding:5px}
+.pc-avatar{width:30px;height:30px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:rgba(0,0,0,.32);color:#ffe9a0;font-family:"Hind Siliguri",sans-serif;font-weight:700;font-size:13px;line-height:1}
+.pc-avatar img{width:100%;height:100%;display:block;object-fit:cover}
+.pc-avatar svg{width:18px;height:18px;display:block}
+.pc-name{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:"Hind Siliguri",sans-serif;font-weight:700;font-size:12.5px;line-height:1.25;color:#fff}
+.pc-name[hidden]{display:none}
+@media(max-width:560px){.profile-capsule{max-width:108px;padding:4px 9px 4px 4px}.pc-avatar{width:27px;height:27px}.pc-name{font-size:11.5px}}
+@media(max-width:400px){.pc-name{display:none}.profile-capsule{padding:4px}}
 </style>
-<!-- ============ প্রথম-ভিজিট এন্ট্রি (Step 1, 2026-12-12) : সেভ করা প্লেয়ার ট্যাগ না থাকলে ড্যাশবোর্ড প্রিভিউয়ের উপর এই পপআপ আসে — বামে Player Tag (নিজের ট্যাগ দিলে নিজের ভিলেজ/ক্ল্যানের ড্যাশবোর্ড), ডানে Login (পরের ধাপে আসবে — এখন নিষ্ক্রিয় প্লেসহোল্ডার, কোনো auth নেই), নিচে Demo (ট্যাগ ছাড়া KING HAPPY CLAN-এর ড্যাশবোর্ড হুবহু আগের মতো)। মেনুর "আমার ট্যাগ" আইটেম থেকেও এই একই পপআপ খোলে (তখন বন্ধ করার বাটনসহ) — ট্যাগ বদলানো/সরানো ওখান থেকেই। চালনার JS একদম নিচের আলাদা স্ক্রিপ্টে ============ -->
+<!-- ============ প্রথম-ভিজিট এন্ট্রি (Step 1, 2026-12-12) : সেভ করা প্লেয়ার ট্যাগ না থাকলে ড্যাশবোর্ড প্রিভিউয়ের উপর এই পপআপ আসে — বামে Player Tag (নিজের ট্যাগ দিলে নিজের ভিলেজ/ক্ল্যানের ড্যাশবোর্ড), ডানে Login (ইমেইল + পাসওয়ার্ড — আলাদা লগইন পপআপ #loginPop খোলে, auth ব্যাকএন্ড প্রক্সির /api/auth), নিচে Demo (ট্যাগ ছাড়া KING HAPPY CLAN-এর ড্যাশবোর্ড হুবহু আগের মতো)। মেনুর "আমার ট্যাগ" আইটেম থেকেও এই একই পপআপ খোলে (তখন বন্ধ করার বাটনসহ) — ট্যাগ বদলানো/সরানো ওখান থেকেই। চালনার JS একদম নিচের আলাদা স্ক্রিপ্টে ============ -->
 <div class="type-pop-overlay" id="entryPop" hidden>
   <div class="type-pop" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
     <div class="type-pop-inner">
@@ -14680,13 +14780,31 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
         </section>
         <section class="entry-card" aria-label="Login">
           <h3 class="t">Login</h3>
-          <p class="entry-guide bn">Supercell ID দিয়ে লগইন এলে ট্যাগ ছাড়াই সরাসরি নিজের অ্যাকাউন্টে ঢোকা যাবে।</p>
-          <button type="button" class="btn entry-login" id="entryLoginBtn" disabled><span class="t">Login</span></button>
-          <p class="entry-guide bn">শীঘ্রই আসছে — আপাতত ট্যাগ দিয়েই ঢোকো।</p>
+          <p class="entry-guide bn">ইমেইল আর পাসওয়ার্ড দিয়ে লগইন করলেই তোমার নিজের ড্যাশবোর্ড খুলবে — অন্য ডিভাইসে লগইন করলেও একই ড্যাশবোর্ডই পাবে।</p>
+          <button type="button" class="btn entry-login" id="entryLoginBtn"><span class="t">Login</span></button>
         </section>
       </div>
       <button type="button" class="entry-demo bn" id="entryDemoBtn">ট্যাগ ছাড়া Demo দেখো — KING HAPPY CLAN-এর ড্যাশবোর্ড</button>
       <button type="button" class="entry-close bn" id="entryCloseBtn" hidden>বন্ধ করো</button>
+    </div>
+  </div>
+</div>
+<!-- ============ ইমেইল লগইন পপআপ (Work 1, 2026-12-12) : এন্ট্রির Login বাটন আর মেনুর প্রোফাইল সারি — দুই জায়গা থেকেই এই একই পপআপ খোলে। ইমেইল + পাসওয়ার্ড, Login বাটন, আর Register-এ যাওয়া-আসার সুইচ। auth ব্যাকএন্ড : প্রক্সির /api/auth (চালনার JS নিচের এন্ট্রি স্ক্রিপ্টেই) ============ -->
+<div class="type-pop-overlay" id="loginPop" hidden>
+  <div class="type-pop" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="type-pop-inner">
+      <div class="pop-title t" id="loginTitle">Login</div>
+      <p class="pop-text bn">ইমেইল আর পাসওয়ার্ড দিয়ে লগইন করলেই তোমার নিজের ভিলেজ আর ক্ল্যানের ড্যাশবোর্ড খুলবে।</p>
+      <form class="login-form" id="loginForm" novalidate>
+        <label class="login-lab bn" for="loginEmail">ইমেইল</label>
+        <input type="email" class="entry-tag-input login-input" id="loginEmail" placeholder="you@example.com" autocomplete="email" autocapitalize="none" spellcheck="false" aria-label="ইমেইল" />
+        <label class="login-lab bn" for="loginPass">পাসওয়ার্ড</label>
+        <input type="password" class="entry-tag-input login-input" id="loginPass" placeholder="কমপক্ষে ৬ অক্ষর" autocomplete="current-password" aria-label="পাসওয়ার্ড" />
+        <p class="pop-status bn" id="loginError" role="alert" hidden></p>
+        <button type="submit" class="btn gold" id="loginSubmitBtn"><span class="t" id="loginSubmitTxt">Login</span></button>
+      </form>
+      <button type="button" class="entry-demo bn" id="loginSwitchBtn">নতুন অ্যাকাউন্ট খুলবে? Register করো</button>
+      <button type="button" class="entry-close bn" id="loginCloseBtn">বন্ধ করো</button>
     </div>
   </div>
 </div>
@@ -14703,7 +14821,19 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
      ব্রাউজারে মালিকের কোনো সেভ (khcAcctV1 / Data Export স্লট) না থাকলে —
      প্রথম-ভিজিট এন্ট্রি পপআপ (#entryPop) ড্যাশবোর্ড প্রিভিউয়ের উপর আসে।
      Demo বেছে নিলে ড্যাশবোর্ড হুবহু আগের মতোই (KING HAPPY CLAN) চলে।
-   • Login বাটনটা প্লেসহোল্ডার (disabled) — auth পরের ধাপে।
+   • Login (Work 1, 2026-12-12) : ইমেইল + পাসওয়ার্ড auth প্রক্সির /api/auth
+     দিয়ে — লগইন পপআপ (#loginPop) এন্ট্রির Login বাটন আর মেনুর প্রোফাইল সারি
+     দুই জায়গা থেকেই খোলে (Register-এ যাওয়া-আসার সুইচসহ)। সেশনের শুধু
+     টোকেনটাই localStorage-এ থাকে (khcAuthTokenV1) — পেজ খুললে টোকেন থাকলে
+     প্রোফাইল এনে ওই ব্যবহারকারীর নিজের ট্যাগের ড্যাশবোর্ডই সরাসরি খোলে;
+     টোকেন অবৈধ হলে মুছে এন্ট্রি আসে, নেট/সার্ভার না পেলে বাংলা এরর দেখিয়ে
+     Tag/Demo হুবহু আগের মতোই চলে — ড্যাশবোর্ড কখনো আটকায় না। লগইন থাকলে
+     হেডারে ক্যাপসুলে ছবি + নাম/ইমেইল, মেনুর প্রোফাইল সারিতে ইমেইল + ট্যাগ
+     আর ডানদিকে Logout; লগইন না থাকলে ক্যাপসুলে জেনেরিক অ্যাভাটার আর
+     প্রোফাইল সারিতে Login। ট্যাগ বদল / Data Export বসানো প্রোফাইলে সেভ হয়
+     (action:'save'), তাই অন্য ডিভাইসে লগইন করলেও একই ড্যাশবোর্ড খোলে।
+     প্রত্যেকে শুধু নিজের ট্যাগ/ক্ল্যান/Export-ই দেখে — অন্যের স্লট কখনো
+     প্রোফাইলে লেখা বা পড়া হয় না।
    • ভিজিটর/Demo মোডে মেনুতে "আমার ট্যাগ" আইটেম থাকে : ওখান থেকে এন্ট্রি
      পপআপ আবার খুলে ট্যাগ বদলানো যায়, বা ট্যাগ সরিয়ে Demo-তে ফেরা যায়
      (আগের সক্রিয় অ্যাকাউন্ট khcPrevAcctV1 থেকে হুবহু ফিরে আসে)।
@@ -14729,6 +14859,15 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
   var demoChosen = lsGet(K_DEMO) === "1";
   var visitorMode = !!vTag;
   var hasOwnerState = !!(lsGet(K_ACCT) || lsGet("khcDataExportV3") || lsGet("khcDataExportV2"));
+
+  /* ---------- ইমেইল লগইনের অবস্থা (Work 1) : সেশনের শুধু টোকেনটাই সেভ থাকে; প্রোফাইল (email/tag/name/exportSlot) প্রতিবার সার্ভার থেকেই আসে ---------- */
+  var AUTH_API = PROXY_BASE + "/api/auth";
+  var K_TOKEN = "khcAuthTokenV1", K_OUT = "khcEntryAfterOutV1";
+  var authToken = lsGet(K_TOKEN);
+  var authProfile = null;
+  var pendingTagForAuth = false;
+  var afterOut = lsGet(K_OUT) === "1";
+  if(afterOut) lsDel(K_OUT);
 
   /* ---------- প্লেয়ার আনা (প্রক্সির /api/player — যেকোনো আসল ট্যাগে কাজ করে) ---------- */
   function fetchPlayer(tag){
@@ -14802,6 +14941,23 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
     entryPop.hidden = true;
     unlockScroll();
   }
+  /* ---------- Demo লেবেল + গাইডেড ট্যুরের হুক (Work 2, 2026-12-12) : Demo বেছে নেওয়া থাকলে (আর ভিজিটর মোডে না থাকলে) হেডারে "Demo" পিলটা দেখায়; ট্যুর স্ক্রিপ্ট এন্ট্রি পপআপটা এই হুক দিয়েই খোলে/বন্ধ করে (খোলার পর ইনপুটের ফোকাস সরিয়ে দেওয়া হয়, যাতে ট্যুরের মাঝে কিবোর্ড উঠে না আসে; Demo-তে থাকলে লুকানো Demo বাটনটা ট্যুরের ধাপের জন্য "এখন Demo-তেই আছো" লেখায় ফিরিয়ে দেওয়া হয় — পরের সাধারণ openEntry-তেই আগের অবস্থা ফিরে আসে) ---------- */
+  function paintDemoBadge(){
+    /* Demo লেবেল শুধু হেডারে নয় — ডেমো ভিলেজের নাম যেখানে যেখানে "তোমার" হিসেবে দেখায় (হেডার, About পপআপের Player লাইন, Data Export পপআপের অ্যাকাউন্ট নাম) সব জায়গায় একই নিয়মে বসে */
+    var bs = document.querySelectorAll(".demo-badge");
+    for(var i = 0; i < bs.length; i++) bs[i].hidden = !(demoChosen && !visitorMode);
+  }
+  window.khcTourEntry = {
+    open: function(){
+      openEntry(true);
+      if(entryInput){ try { entryInput.blur(); } catch(e){} }
+      if(entryDemoBtn && entryDemoBtn.hidden && demoChosen && !visitorMode){
+        entryDemoBtn.hidden = false;
+        entryDemoBtn.textContent = "তুমি এখন Demo-তেই আছো — KING HAPPY CLAN-এর ড্যাশবোর্ড";
+      }
+    },
+    close: function(){ closeEntry(); }
+  };
   function setEntryBusy(b){
     entryBusy = b;
     if(entryBtn){
@@ -14812,15 +14968,29 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
   function activateWithPlayer(p){
     var tag = String(p.tag || "").toUpperCase();
     if(!tag) return;
-    if(lsGet(K_PREV) === null){
-      var prev = lsGet(K_ACCT);
-      lsSet(K_PREV, prev ? prev : "__none__");
+    var proceed = function(){
+      if(lsGet(K_PREV) === null){
+        var prev = lsGet(K_ACCT);
+        lsSet(K_PREV, prev ? prev : "__none__");
+      }
+      lsSet(K_TAG, tag);
+      lsSet(K_CLAN, (p.clan && p.clan.tag) ? String(p.clan.tag).toUpperCase() : "__none__");
+      lsDel(K_DEMO);
+      lsSet(K_ACCT, tag);
+      location.reload();
+    };
+    /* লগইন থাকলে নতুন ট্যাগটা (নাম + এই ট্যাগের নিজের Export স্লটসহ) আগে প্রোফাইলে সেভ হয় — সেভ ব্যর্থ হলেও ড্যাশবোর্ড খোলা আটকায় না (সর্বোচ্চ ২.৫ সেকেন্ড অপেক্ষা) */
+    if(authToken){
+      var prof = { tag: tag, name: p.name || (authProfile && authProfile.name) || "" };
+      var slot = localExportSlot(tag);
+      if(slot) prof.exportSlot = slot;
+      var done = false;
+      var go = function(){ if(!done){ done = true; proceed(); } };
+      authSaveProfile(prof).then(go, go);
+      setTimeout(go, 2500);
+      return;
     }
-    lsSet(K_TAG, tag);
-    lsSet(K_CLAN, (p.clan && p.clan.tag) ? String(p.clan.tag).toUpperCase() : "__none__");
-    lsDel(K_DEMO);
-    lsSet(K_ACCT, tag);
-    location.reload();
+    proceed();
   }
   function submitEntryTag(){
     if(entryBusy) return;
@@ -14855,6 +15025,9 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
     demoChosen = true;
     closeEntry();
     setupTagMenuItem();
+    paintDemoBadge();
+    /* প্রথমবার Demo বেছে নিলে গাইডেড ট্যুরটা একবার নিজে থেকে শুরু হয় (ট্যুর স্ক্রিপ্টের হুক — শেষ/স্কিপ করা থাকলে ওটা নিজেই কিছু করে না) */
+    if(window.khcTourAfterEntry){ try { window.khcTourAfterEntry(); } catch(e){} }
   }
   if(entryBtn) entryBtn.addEventListener("click", submitEntryTag);
   if(entryInput){
@@ -14867,6 +15040,345 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
     entryPop.addEventListener("click", function(e){ if(e.target === entryPop && entryClosable) closeEntry(); });
     document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !entryPop.hidden && entryClosable) closeEntry(); });
   }
+
+  /* ============================================================================
+     ইমেইল লগইন (Work 1, 2026-12-12) — auth ব্যাকএন্ড : প্রক্সির /api/auth
+     POST {action:'register'|'login', email, password} → {ok, token, profile}
+     POST {action:'logout', token} · POST {action:'save', token, profile}
+     GET ?token= → {ok, profile} বা 401 । সার্ভারের এরর লেখা হুবহু পপআপে
+     দেখায়; এন্ডপয়েন্ট না পেলে ছোট বাংলা এরর — Tag/Demo কখনো আটকায় না।
+     ============================================================================ */
+  function authRequest(opts, timeoutMs){
+    return new Promise(function(resolve){
+      if(typeof fetch !== "function"){ resolve({ net: true }); return; }
+      var ctrl = null, timer = null;
+      if(typeof AbortController !== "undefined"){
+        ctrl = new AbortController();
+        opts.signal = ctrl.signal;
+        timer = setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, timeoutMs || 10000);
+      }
+      fetch(AUTH_API + (opts.qs || ""), opts).then(function(res){
+        if(timer) clearTimeout(timer);
+        if(!res){ resolve({ net: true }); return; }
+        var st = res.status;
+        res.json().then(function(j){ resolve({ status: st, data: j }); }, function(){ resolve({ status: st, data: null }); });
+      }).catch(function(){
+        if(timer) clearTimeout(timer);
+        resolve({ net: true });
+      });
+    });
+  }
+  function authPost(body){
+    var opts = { method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
+    return authRequest(opts, 12000).then(function(r){
+      if(r.net) return { net: true };
+      return { ok: !!(r.data && r.data.ok === true), status: r.status, data: r.data, error: (r.data && typeof r.data.error === "string" && r.data.error) ? r.data.error : null };
+    });
+  }
+  function authFetchProfile(){
+    var opts = { method: "GET", cache: "no-store", qs: "?token=" + encodeURIComponent(authToken || "") };
+    return authRequest(opts, 8000).then(function(r){
+      if(r.net) return { net: true };
+      if(r.status === 401) return { invalid: true };
+      if(r.data && r.data.ok === true && r.data.profile) return { profile: r.data.profile };
+      return { net: true };
+    });
+  }
+  function authSaveProfile(partial){
+    if(!authToken || !partial) return Promise.resolve(false);
+    return authPost({ action: "save", token: authToken, profile: partial }).then(function(r){
+      if(r.ok && r.data && r.data.profile){ authProfile = r.data.profile; paintAuthUI(); return true; }
+      if(r.ok){
+        authProfile = authProfile || {};
+        for(var k in partial){ if(Object.prototype.hasOwnProperty.call(partial, k)) authProfile[k] = partial[k]; }
+        paintAuthUI();
+        return true;
+      }
+      return false;
+    }, function(){ return false; });
+  }
+
+  /* ---------- Export স্লট পড়া (মূল স্ক্রিপ্টের loadExportMap-এর হুবহু একই নিয়ম — V3 ম্যাপ, না থাকলে V2 একক-স্লটের মাইগ্রেশন) ---------- */
+  function readExportMap(){
+    var map = { slots: {}, lastTag: null };
+    try { var p = JSON.parse(lsGet("khcDataExportV3") || "null"); if(p && p.slots) map = p; } catch(e){}
+    if(!map.slots) map.slots = {};
+    if(!Object.keys(map.slots).length){
+      try {
+        var old = JSON.parse(lsGet("khcDataExportV2") || "null");
+        if(old && old.header && old.header.tag){
+          map.slots[String(old.header.tag).toUpperCase()] = old;
+          map.lastTag = String(old.header.tag).toUpperCase();
+        }
+      } catch(e){}
+    }
+    return map;
+  }
+  function localExportSlot(tag){
+    if(!tag) return null;
+    var map = readExportMap();
+    return map.slots[String(tag).toUpperCase()] || null;
+  }
+  function slotTsOf(s){ return s ? (s.appliedAt || s.exportTs || 0) : 0; }
+  /* প্রোফাইলের সেভ করা Export স্লট লোকালের চেয়ে নতুন হলে লোকাল ম্যাপে বসে (অন্য ডিভাইসে বসানো Export এই ডিভাইসেও আসে) — বদল হলে true */
+  function mergeProfileExportSlot(tag){
+    if(!authProfile || !authProfile.exportSlot || typeof authProfile.exportSlot !== "object") return false;
+    var TAG = String(tag || "").toUpperCase();
+    if(!TAG) return false;
+    if(slotTsOf(authProfile.exportSlot) <= slotTsOf(localExportSlot(TAG))) return false;
+    var map = readExportMap();
+    map.slots[TAG] = authProfile.exportSlot;
+    lsSet("khcDataExportV3", JSON.stringify(map));
+    return true;
+  }
+
+  /* ---------- ক্যাপসুল + মেনুর প্রোফাইল সারি ---------- */
+  var GENERIC_AVATAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
+  function initialsOf(p){
+    var s = String((p && (p.name || p.email)) || "").replace(/[^A-Za-z0-9 ]/g, " ").trim();
+    if(!s) return "?";
+    var parts = s.split(/\s+/);
+    var out = parts[0].charAt(0);
+    if(parts.length > 1) out += parts[1].charAt(0);
+    return out.toUpperCase();
+  }
+  function paintAuthUI(){
+    var logged = !!authToken;
+    setText("miProfileState", logged ? "Logout" : "Login");
+    var sub = el("miProfileSub");
+    if(sub){
+      if(logged && authProfile){
+        var line = authProfile.email || "";
+        if(authProfile.tag) line += (line ? " · " : "") + String(authProfile.tag).toUpperCase();
+        sub.textContent = line;
+        sub.hidden = !line;
+      } else sub.hidden = true;
+    }
+    var nm = (logged && authProfile) ? (authProfile.name || authProfile.email || "") : "";
+    var pcName = el("pcName");
+    if(pcName){ pcName.textContent = nm; pcName.hidden = !nm; }
+    var capsule = el("profileCapsule");
+    if(capsule) capsule.classList.toggle("no-name", !nm);
+    var av = el("pcAvatar");
+    if(av){
+      av.innerHTML = "";
+      var thImg = el("thImg");
+      var src = thImg ? thImg.getAttribute("src") : "";
+      if(logged && src){
+        var im = document.createElement("img");
+        im.alt = "";
+        im.addEventListener("error", function(){ av.innerHTML = ""; av.textContent = initialsOf(authProfile); });
+        im.src = src;
+        av.appendChild(im);
+      } else if(logged && authProfile){
+        av.textContent = initialsOf(authProfile);
+      } else {
+        av.innerHTML = GENERIC_AVATAR;
+      }
+    }
+  }
+
+  /* ---------- লগইন পপআপ ---------- */
+  var loginPop = el("loginPop"), loginForm = el("loginForm"), loginEmail = el("loginEmail"), loginPass = el("loginPass"),
+      loginErr = el("loginError"), loginSubmitBtn = el("loginSubmitBtn"), loginSubmitTxt = el("loginSubmitTxt"),
+      loginSwitchBtn = el("loginSwitchBtn"), loginCloseBtn = el("loginCloseBtn"), entryLoginBtn = el("entryLoginBtn");
+  var loginMode = "login", loginBusy = false, loginReturnEntry = false;
+  function showLoginErr(msg){
+    if(!loginErr) return;
+    loginErr.textContent = msg;
+    loginErr.className = "pop-status bn err";
+    loginErr.hidden = false;
+  }
+  function hideLoginErr(){ if(loginErr){ loginErr.hidden = true; loginErr.textContent = ""; } }
+  function setLoginMode(mode){
+    loginMode = mode;
+    var reg = mode === "register";
+    setText("loginTitle", reg ? "Register" : "Login");
+    if(loginSubmitTxt) loginSubmitTxt.textContent = reg ? "Register" : "Login";
+    if(loginSwitchBtn) loginSwitchBtn.textContent = reg ? "আগেই অ্যাকাউন্ট আছে? Login করো" : "নতুন অ্যাকাউন্ট খুলবে? Register করো";
+    if(loginPass) loginPass.setAttribute("autocomplete", reg ? "new-password" : "current-password");
+    hideLoginErr();
+  }
+  function openLogin(){
+    if(!loginPop) return;
+    loginReturnEntry = !!(entryPop && !entryPop.hidden);
+    setLoginMode("login");
+    if(loginPass) loginPass.value = "";
+    hideLoginErr();
+    loginPop.hidden = false;
+    lockScroll();
+    if(loginEmail){ try { loginEmail.focus(); } catch(e){} }
+  }
+  function closeLogin(){
+    if(!loginPop) return;
+    loginPop.hidden = true;
+    if(!(entryPop && !entryPop.hidden)) unlockScroll();
+  }
+  function setLoginBusy(b){
+    loginBusy = b;
+    if(loginSubmitBtn) loginSubmitBtn.disabled = b;
+    if(loginSubmitTxt) loginSubmitTxt.textContent = b ? "Loading…" : (loginMode === "register" ? "Register" : "Login");
+  }
+  function activateProfileTag(tag){
+    fetchPlayer(tag).then(function(r){
+      if(r.player){ activateWithPlayer(r.player); return; }
+      /* প্লেয়ার আনা গেল না (নেট) — ট্যাগটাই বসিয়ে reload; পরের লোডে initVisitor আসল ক্ল্যান বসিয়ে দেবে */
+      if(lsGet(K_PREV) === null){
+        var prev = lsGet(K_ACCT);
+        lsSet(K_PREV, prev ? prev : "__none__");
+      }
+      lsSet(K_TAG, tag);
+      lsSet(K_CLAN, "__none__");
+      lsDel(K_DEMO);
+      lsSet(K_ACCT, tag);
+      location.reload();
+    });
+  }
+  function onAuthSuccess(token, profile){
+    authToken = token;
+    lsSet(K_TOKEN, token);
+    authProfile = profile || {};
+    paintAuthUI();
+    var tag = authProfile.tag ? normTag(authProfile.tag) : "";
+    if(tag && validTag(tag)){
+      var merged = mergeProfileExportSlot(tag);
+      closeLogin();
+      if(visitorMode && vTag && String(vTag).toUpperCase() === tag){
+        if(merged) location.reload();
+        /* reload না হলে (এরই মধ্যে নিজের ড্যাশবোর্ডেই আছি) Login-এর পছন্দের পরের ট্যুর-হুকটা এখানেই ডাকা হয় — Tag/Demo পথের হুবহু একই একবারের অটো-শুরু (শেষ/স্কিপ করা থাকলে ট্যুর স্ক্রিপ্ট নিজেই থামে) */
+        else if(window.khcTourAfterEntry){ try { window.khcTourAfterEntry(); } catch(e){} }
+        return;
+      }
+      activateProfileTag(tag);
+      return;
+    }
+    /* প্রোফাইলে ট্যাগ সেভ নেই — একবার ট্যাগ চাওয়া হয়; ট্যাগ দিলেই প্রোফাইলে সেভ হয়ে (activateWithPlayer) ওই ড্যাশবোর্ড খোলে */
+    pendingTagForAuth = true;
+    closeLogin();
+    if(!loginReturnEntry) openEntry(true);
+  }
+  function submitLogin(){
+    if(loginBusy) return;
+    var email = loginEmail ? String(loginEmail.value || "").trim() : "";
+    var pass = loginPass ? String(loginPass.value || "") : "";
+    if(!email || email.indexOf("@") < 0){ showLoginErr("সঠিক ইমেইল ঠিকানাটা লেখো।"); return; }
+    if(pass.length < 6){ showLoginErr("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।"); return; }
+    hideLoginErr();
+    setLoginBusy(true);
+    authPost({ action: loginMode, email: email, password: pass }).then(function(r){
+      setLoginBusy(false);
+      if(r.net){ showLoginErr("সার্ভারে পৌঁছানো যাচ্ছে না — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করো।"); return; }
+      if(!r.ok){ showLoginErr(r.error || "সার্ভারে সমস্যা হচ্ছে — একটু পরে আবার চেষ্টা করো।"); return; }
+      var token = r.data && r.data.token;
+      if(!token){ showLoginErr("সার্ভারে সমস্যা হচ্ছে — একটু পরে আবার চেষ্টা করো।"); return; }
+      onAuthSuccess(token, r.data.profile || null);
+    });
+  }
+  if(loginForm) loginForm.addEventListener("submit", function(e){ e.preventDefault(); submitLogin(); });
+  if(loginSwitchBtn) loginSwitchBtn.addEventListener("click", function(){ setLoginMode(loginMode === "login" ? "register" : "login"); });
+  if(loginCloseBtn) loginCloseBtn.addEventListener("click", closeLogin);
+  if(entryLoginBtn) entryLoginBtn.addEventListener("click", openLogin);
+  if(loginPop){
+    loginPop.addEventListener("click", function(e){ if(e.target === loginPop) closeLogin(); });
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !loginPop.hidden) closeLogin(); });
+  }
+
+  /* ---------- লগআউট ---------- */
+  function doLogout(){
+    var t = authToken;
+    var profTag = (authProfile && authProfile.tag) ? String(authProfile.tag).toUpperCase() : "";
+    authToken = null;
+    authProfile = null;
+    pendingTagForAuth = false;
+    lsDel(K_TOKEN);
+    paintAuthUI();
+    if(t) authPost({ action: "logout", token: t });
+    /* নিজের ট্যাগের ভিজিটর মোডে থাকলে সেই ভিলেজ থেকেও বেরিয়ে এন্ট্রির পছন্দে ফেরা হয় (আগের অ্যাকাউন্টটা ট্যাগ-সরানোর পথেই হুবহু ফেরে) */
+    if(visitorMode && profTag && vTag && String(vTag).toUpperCase() === profTag){
+      lsDel(K_TAG);
+      lsDel(K_CLAN);
+      var prev = lsGet(K_PREV);
+      if(prev && prev !== "__none__") lsSet(K_ACCT, prev);
+      else if(prev === "__none__") lsDel(K_ACCT);
+      lsDel(K_PREV);
+      lsSet(K_OUT, "1");
+      location.reload();
+      return;
+    }
+    openEntry(true);
+  }
+
+  /* ---------- মেনুর প্রোফাইল সারি : লগইন না থাকলে Login (লগইন পপআপ), থাকলে Logout ---------- */
+  function setupProfileMenuItem(){
+    var mi = el("miProfile");
+    if(!mi || mi.__khcBound) return;
+    mi.__khcBound = true;
+    mi.addEventListener("click", function(){
+      var mb = el("menuBtn");
+      var drop = el("menuDrop");
+      if(mb && drop && !drop.hidden) mb.click();
+      if(authToken) doLogout();
+      else openLogin();
+    });
+  }
+
+  /* ---------- সেশন ফেরত আনা : টোকেন থাকলে প্রোফাইল এনে ওই ব্যবহারকারীর নিজের ড্যাশবোর্ড ---------- */
+  function entryFallback(){
+    if(visitorMode || demoChosen) return;
+    if(!hasOwnerState) openEntry(false);
+    else if(afterOut) openEntry(true);
+  }
+  function authRestore(){
+    authFetchProfile().then(function(r){
+      if(r.invalid){
+        authToken = null;
+        authProfile = null;
+        lsDel(K_TOKEN);
+        paintAuthUI();
+        entryFallback();
+        return;
+      }
+      if(r.net || !r.profile){ entryFallback(); return; }
+      authProfile = r.profile;
+      paintAuthUI();
+      var tag = authProfile.tag ? normTag(authProfile.tag) : "";
+      if(tag && validTag(tag)){
+        if(visitorMode){
+          if(String(vTag).toUpperCase() !== tag) activateProfileTag(tag);
+          else if(mergeProfileExportSlot(tag)) location.reload();
+        } else if(!demoChosen && !hasOwnerState){
+          mergeProfileExportSlot(tag);
+          activateProfileTag(tag);
+        }
+        /* Demo / মালিক মোডে টোকেন থাকলেও আগের আচরণই হুবহু থাকে — শুধু ক্যাপসুল আর প্রোফাইল সারিতে লগইন অবস্থা দেখায় */
+      } else if(!visitorMode && !demoChosen && !hasOwnerState){
+        pendingTagForAuth = true;
+        openEntry(false);
+      }
+    });
+  }
+
+  /* ---------- মূল স্ক্রিপ্টের হুক : Export বসানো / অ্যাকাউন্ট বদল প্রোফাইলে সেভ ---------- */
+  window.khcAuthOnExportSaved = function(tag, slot){
+    if(!authToken || !authProfile || !slot) return;
+    var TAG = String(tag || "").toUpperCase();
+    if(!TAG) return;
+    /* অন্য অ্যাকাউন্টের Export কখনো নিজের প্রোফাইলে ওঠে না */
+    if(authProfile.tag && String(authProfile.tag).toUpperCase() !== TAG) return;
+    var nm = (slot.header && slot.header.name) || authProfile.name || "";
+    authSaveProfile({ tag: TAG, name: nm, exportSlot: slot });
+  };
+  window.khcAuthOnAcctSwitched = function(tag){
+    paintAuthUI();
+    if(!authToken || !authProfile) return;
+    var TAG = String(tag || "").toUpperCase();
+    if(!TAG) return;
+    var nameEl = el("playerName");
+    var prof = { tag: TAG, name: nameEl ? nameEl.textContent : (authProfile.name || "") };
+    var slot = localExportSlot(TAG);
+    if(slot) prof.exportSlot = slot;
+    authSaveProfile(prof);
+  };
 
   /* ---------- মেনুর "আমার ট্যাগ" আইটেম (শুধু ভিজিটর/Demo মোডে) ---------- */
   function setupTagMenuItem(){
@@ -14938,6 +15450,7 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
       if(p.clan && p.clan.tag) lsSet(K_CLAN, String(p.clan.tag).toUpperCase());
       paintVisitorHeader(p);
       paintVisitorClan(p);
+      paintAuthUI();
       /* হেডারে নিজের ট্যাগ বসার পরেই পেজের নিজের লাইভ পাইপলাইনগুলো আবার ডাকা হয় — প্লেয়ার লেভেল (Home/Build/Mine) এই ট্যাগ দিয়েই আসে; clan সিঙ্কও এখন সব ক্ল্যানেই চলে : fetchLive ভিজিটরের সেভ করা ক্ল্যান-ট্যাগ দিয়ে /api/coc?clanTag=… ডাকে, তাই অন্য ক্ল্যানের Clan ট্যাবেও তার নিজের War/CWL/Members-ই বসে (KING HAPPY CLAN হলে আগের ডিফল্ট পথই) */
       if(typeof window.khcFetchPlayerLevels === "function"){ try { window.khcFetchPlayerLevels(); } catch(e){} }
       if(typeof window.khcFetchLive === "function"){ try { window.khcFetchLive(); } catch(e){} }
@@ -14945,9 +15458,324 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
   }
 
   /* ---------- বুট ---------- */
+  paintAuthUI();
+  setupProfileMenuItem();
+  paintDemoBadge();
   if(visitorMode) initVisitor();
   else if(demoChosen) setupTagMenuItem();
-  else if(!hasOwnerState) openEntry(false);
+  /* টোকেন থাকলে সেশন ফেরত আনার পরেই এন্ট্রির সিদ্ধান্ত (authRestore নিজে এন্ট্রি খোলে/অ্যাক্টিভেট করে); টোকেন না থাকলে আগের নিয়মই */
+  if(authToken) authRestore();
+  else entryFallback();
+})();
+</script>
+<script>
+/* ============================================================================
+   গাইডেড ট্যুর + Guide & FAQ (Work 2, 2026-12-12)
+   • স্তরটা (#tourLayer, z-index 400) পুরো অ্যাপের উপর বসে : টার্গেটের চারপাশে
+     কমলা আউটলাইনের একটা "hole" — তার বিশাল box-shadow-ই বাকি সবটা অন্ধকার
+     করে দেয়, তাই টার্গেটটা (পপআপের ভেতরে থাকলেও) হুবহু আগের মতোই দেখা
+     যায়; পাশে বড় হলুদ তীরটা লাফিয়ে টার্গেট দেখায়, আর বক্তৃতা-বাবলে
+     ছোট বাংলা লেখা + Back / Skip (লাল) / Continue (সবুজ) + ধাপ-গণনা থাকে।
+   • প্রতিটা ধাপ ঘোষণামূলক : কোন ট্যাব, কোন পপআপ (এন্ট্রি / Info / Data
+     Export) বা মেনু খোলা থাকবে — ধাপে গেলেই ট্যুর নিজে ট্যাব বদলায়, স্ক্রল
+     করে, পপআপ খোলে/বন্ধ করে; Back-এ গেলেও একই নিয়মে আগের অবস্থা ফিরে
+     আসে। Skip/শেষ হলে ট্যুর যেসব পপআপ/মেনু খুলেছিল সব বন্ধ করে শুরুর
+     ট্যাবে ফিরিয়ে দেয়। Escape বা বাইরের ট্যাপে ট্যুর ভাঙে না (স্তরটাই সব
+     ট্যাপ ধরে নেয়, কিছু করে না)।
+   • প্রথম ভিজিটে এন্ট্রির পছন্দের (Tag/Login/Demo) পর ট্যুরটা একবার নিজে
+     থেকে শুরু হয়; শেষ/স্কিপ localStorage-এ (khcTourDoneV1) মনে থাকে —
+     বারবার জ্বালায় না। মেনুর "গাইড ও সাহায্য" থেকে Guide & FAQ পপআপ,
+     সেখানকার বাটন থেকে যেকোনো সময় পুরো ট্যুর আবার চালানো যায়।
+   • শব্দ বিদ্যমান UI সাউন্ড ম্যাপিংয়েরই : ধাপ বদলে Tab Shift, শেষ হলে
+     Success, Skip-এ Close (window.khcPlay দিয়েই)।
+   ============================================================================ */
+(function(){
+  "use strict";
+  var K_DONE = "khcTourDoneV1";
+  function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+  function el(id){ return document.getElementById(id); }
+  function q(sel){ return document.querySelector(sel); }
+  function play(name){ if(window.khcPlay){ try { window.khcPlay(name); } catch(e){} } }
+
+  var layer = el("tourLayer"), hole = el("tourHole"), arrow = el("tourArrow"),
+      bubble = el("tourBubble"), txtEl = el("tourTxt"), countEl = el("tourCount"),
+      backBtn = el("tourBack"), skipBtn = el("tourSkip"), nextBtn = el("tourNext");
+  if(!layer || !bubble || !txtEl) return;
+
+  var active = false, idx = -1, startTab = "home", curTarget = null, placeQueued = false;
+
+  /* ---------- Guide & FAQ পপআপ + মেনুর আইটেম ---------- */
+  var guidePop = el("guidePop");
+  function openGuide(){ if(guidePop) guidePop.hidden = false; }
+  function closeGuide(){ if(guidePop) guidePop.hidden = true; }
+  if(guidePop) guidePop.addEventListener("click", function(e){ if(e.target === guidePop) closeGuide(); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && guidePop && !guidePop.hidden && !active) closeGuide();
+  });
+  var miGuide = el("miGuide");
+  if(miGuide) miGuide.addEventListener("click", function(){
+    var mb = el("menuBtn"), drop = el("menuDrop");
+    if(mb && drop && !drop.hidden) mb.click();
+    openGuide();
+  });
+  var guideTourBtn = el("guideTourBtn");
+  if(guideTourBtn) guideTourBtn.addEventListener("click", function(){ closeGuide(); startTour(); });
+  var guideCloseBtn = el("guideCloseBtn");
+  if(guideCloseBtn) guideCloseBtn.addEventListener("click", closeGuide);
+
+  /* ---------- ধাপের টার্গেটগুলো (সবই তখনকার DOM থেকে তাজা করে পড়া হয়) ---------- */
+  function ownClanTarget(){
+    var c = el("visitorClanCard");
+    if(c && !c.hidden) return c;
+    return el("warSwipe");
+  }
+  function infoTarget(){
+    var c = el("cwlPop");
+    if(c && !c.hidden){ var p = c.querySelector(".type-pop"); if(p) return p; }
+    var w = el("warPop");
+    if(w && !w.hidden){ var p2 = w.querySelector(".type-pop"); if(p2) return p2; }
+    var d = el("warRoundDots");
+    if(d && !d.hidden) return d;
+    return el("warInfo2");
+  }
+  function contribTarget(){
+    var lines = document.querySelectorAll("#memList .mem-line");
+    for(var i = 0; i < lines.length; i++){
+      if(lines[i].textContent.indexOf("Contribution") >= 0) return lines[i];
+    }
+    return q("#memList .mem-row") || q(".mem-panel");
+  }
+  function freeTarget(){ return q("#fbGrid .fb-chip.free") || q("#fbGrid .fb-row") || el("fbGrid"); }
+  function fbUpdTarget(){ return q("#fbGrid .fb-noexp") || q("#fbGrid .fb-head") || el("fbGrid"); }
+  function statusTarget(){
+    var s = el("exportStatus");
+    if(s && s.getBoundingClientRect().height > 2) return s;
+    return q("#exportPop .type-pop") || el("exportApply");
+  }
+
+  var steps = [
+    { pop:"entry", target:function(){ return el("entryTagInput"); }, text:"এটা তোমার Player Tag-এর বাক্স। ট্যাগটা পাবে গেমের প্রোফাইলে — নিজের নামের ঠিক নিচে।" },
+    { pop:"entry", target:function(){ return el("entryTagBtn"); }, text:"ট্যাগে চাপ দিলে কপি হয়ে যায়। এখানে পেস্ট করে এই বাটনে চাপ দিলেই তোমার নিজের ড্যাশবোর্ড খুলবে।" },
+    { pop:"entry", target:function(){ return el("entryLoginBtn"); }, text:"Login করে রাখলে ট্যাগ মনে থাকে — অন্য ফোনে লগইন করলেও একই ড্যাশবোর্ডই পাবে।" },
+    { pop:"entry", target:function(){ return el("entryDemoBtn"); }, text:"ট্যাগ ছাড়া দেখতে চাইলে Demo — তখন KING HAPPY CLAN-এর ড্যাশবোর্ডটাই খুলবে।" },
+    { tab:"home", target:function(){ return q("header .title-block"); }, text:"উপরে এটা তোমার নিজের ভিলেজ — নাম, Town Hall আর তোমার ট্যাগ।" },
+    { tab:"attacks", target:ownClanTarget, text:"ট্যাগ অনুযায়ী এটা তোমার নিজের ক্ল্যান — War আর Members সবই এই ক্ল্যানেরই।" },
+    { tab:"home", target:function(){ return q("#view-home .attack-cards"); }, text:"আজ কয়টা Attack বাকি আছে — এই দুই টাইলে এক নজরেই দেখা যায়।" },
+    { tab:"home", target:function(){ return q("#view-home .home-left .it"); }, text:"বারের রঙই হিসাব বলে দেয় — সবুজ মানে হয়ে গেছে, হলুদ মানে কিছুটা বাকি।" },
+    { tab:"attacks", target:function(){ return el("warSwipe"); }, text:"চলতি War আর CWL-এর পুরো অবস্থা এই কার্ডে — পাশে টানলে পরের কার্ডটা আসে।" },
+    { tab:"attacks", pop:"info", target:infoTarget, text:"Info-তে চাপ দিলে রাউন্ড ধরে প্রতিটা Member-এর Attack-এর হিসাব খোলে।" },
+    { tab:"attacks", target:function(){ return q(".mem-panel"); }, text:"ক্ল্যানের সব Member-এর কাজের হিসাব এই তালিকায় সাজানো থাকে।" },
+    { tab:"attacks", target:contribTarget, text:"Contribution-এর হিসাব chain হয়ে জমে — কে কত দিল, আর শেষ দেওয়ার সময়টাও পাশে থাকে।" },
+    { tab:"progress", target:function(){ return el("fbGrid"); }, text:"কোন Builder কোন কাজে কতক্ষণ ব্যস্ত — পুরো টাইমলাইনটা এই বোর্ডে।" },
+    { tab:"progress", target:freeTarget, text:"Free লেখা চিপ মানে ওই Builder এখন খালি — নতুন কাজ দেওয়া যাবে।" },
+    { tab:"progress", target:fbUpdTarget, text:"কিছু Free হলেই Export আপডেট করে দাও — তাহলেই Build আর Mine ঠিকঠাক দেখাবে।" },
+    { tab:"mine", target:function(){ return el("mxCatGrid"); }, text:"ক্যাটাগরির চিপে তোমার অগ্রগতি — শতাংশ আর ভরে-ওঠা অংশ দেখলেই বোঝা যায়।" },
+    { tab:"mine", target:function(){ return el("mxBoatUnit"); }, text:"এই নৌকায় চাপ দিলে Home Village আর Builder Village-এর মধ্যে বদলে যাওয়া যায়।" },
+    { tab:"mine", target:function(){ return el("mxMaxedBox"); }, text:"যেসব আইটেম Max হয়ে গেছে, সেগুলো এখানে জমা থাকে।" },
+    { pop:"export", target:function(){ return el("exportOpenSettings"); }, text:"Data Export দিতে প্রথমে গেমে যাও — এই আইকনটা গেমের Settings-এর পথে নিয়ে যাবে, ওখান থেকে পুরো লেখাটা কপি করো।" },
+    { pop:"export", target:function(){ return q("#exportPop .pop-text"); }, text:"কপি করে ফিরে এলেই হবে — লেখাটা নিজে থেকেই বসে যাবে, আলাদা করে পেস্ট করতে হয় না।" },
+    { pop:"export", target:statusTarget, text:"Import-এর পর কী কী পাওয়া গেল, কিছু বাদ পড়ল কিনা — এই লাইনে দেখে নাও।" },
+    { pop:"export", target:function(){ return el("exportApply"); }, text:"এই বাটনেই শেষ ধাপ — চাপ দিলেই তোমার লেভেল আর টাইমার সেভ হয়ে যাবে।" },
+    { tab:"home", target:function(){ return el("profileCapsule"); }, text:"লগইন থাকলে এখানে তোমার ছবি আর নাম থাকে — প্রোফাইল চেনা যায় এখান থেকেই।" },
+    { menu:true, target:function(){ return el("miProfile"); }, text:"মেনুর Profile থেকেই Login আর Logout — লগইন থাকলে এখানে তোমার ইমেইল আর ট্যাগ দেখায়।" },
+    { menu:true, target:function(){ return el("miGuide"); }, text:"আটকে গেলে Guide & FAQ এখানে — আর এই ট্যুরটাও এখান থেকে আবার চালানো যায়।" },
+    { noTarget:true, text:"ট্যুর শেষ! এখন নিজে ঘুরে দেখো। দরকার হলে মেনুর Guide থেকে ট্যুরটা আবার শুরু করতে পারো।" }
+  ];
+
+  /* ---------- অবস্থা চালনা : ট্যাব / পপআপ / মেনু ---------- */
+  function gotoTab(name){
+    var b = document.querySelector('nav button[data-view="' + name + '"]');
+    if(b && !b.classList.contains("on")) b.click();
+  }
+  function currentTab(){
+    var b = document.querySelector("nav button[data-view].on");
+    return b ? b.getAttribute("data-view") : "home";
+  }
+  function backdropClose(ov){
+    if(ov && !ov.hidden){
+      try { ov.dispatchEvent(new MouseEvent("click", { bubbles:true, cancelable:true })); } catch(e){}
+    }
+  }
+  function closePops(keepInfo){
+    Array.prototype.forEach.call(document.querySelectorAll(".type-pop-overlay"), function(ov){
+      if(ov.hidden) return;
+      if(keepInfo && (ov.id === "cwlPop" || ov.id === "warPop")) return;
+      if(ov.id === "entryPop"){
+        if(window.khcTourEntry) window.khcTourEntry.close();
+        else ov.hidden = true;
+      } else backdropClose(ov);
+    });
+  }
+  function infoOpen(){
+    var c = el("cwlPop"), w = el("warPop");
+    return !!((c && !c.hidden) || (w && !w.hidden));
+  }
+  function openInfo(){
+    var d = el("warRoundDots");
+    if(d && !d.hidden){ d.click(); return; }
+    var i2 = el("warInfo2");
+    if(i2) i2.click();
+  }
+  function applyState(st){
+    var want = st.pop || null;
+    closePops(want === "info");
+    if(st.tab) gotoTab(st.tab);
+    if(want === "entry"){
+      var ep = el("entryPop");
+      if(ep && ep.hidden && window.khcTourEntry) window.khcTourEntry.open();
+    } else if(want === "export"){
+      var xp = el("exportPop");
+      if(xp && xp.hidden){ var cb = el("crestBtn"); if(cb) cb.click(); }
+    } else if(want === "info"){
+      if(!infoOpen()) openInfo();
+    }
+    var drop = el("menuDrop"), mb = el("menuBtn");
+    if(drop && mb){
+      if(st.menu){ if(drop.hidden) mb.click(); }
+      else if(!drop.hidden) mb.click();
+    }
+  }
+
+  /* ---------- বাবল / তীর / hole বসানো ---------- */
+  function isVis(e){
+    if(!e) return false;
+    var r = e.getBoundingClientRect();
+    return r.width > 2 && r.height > 2;
+  }
+  function clamp(v, lo, hi){ return v < lo ? lo : (v > hi ? hi : v); }
+  function place(){
+    placeQueued = false;
+    if(!active) return;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var bw = bubble.offsetWidth, bh = bubble.offsetHeight;
+    var t = curTarget;
+    if(!t || !isVis(t)){
+      layer.classList.add("no-target");
+      arrow.style.display = "none";
+      bubble.style.left = Math.max(10, (vw - bw) / 2) + "px";
+      bubble.style.top = Math.max(10, (vh - bh) / 2) + "px";
+      return;
+    }
+    layer.classList.remove("no-target");
+    arrow.style.display = "";
+    var r = t.getBoundingClientRect();
+    hole.style.left = (r.left - 6) + "px";
+    hole.style.top = (r.top - 6) + "px";
+    hole.style.width = (r.width + 12) + "px";
+    hole.style.height = (r.height + 12) + "px";
+    var cx = r.left + r.width / 2;
+    bubble.style.left = clamp(cx - bw / 2, 10, Math.max(10, vw - bw - 10)) + "px";
+    arrow.style.left = clamp(cx - 27, 4, Math.max(4, vw - 58)) + "px";
+    var below = (vh - r.bottom) > (bh + 74);
+    if(!below && (r.top - 60 - bh) < 8) below = true;
+    if(below){
+      arrow.classList.remove("down");
+      arrow.style.top = (r.bottom + 4) + "px";
+      bubble.style.top = Math.min(r.bottom + 60, vh - bh - 8) + "px";
+    } else {
+      arrow.classList.add("down");
+      arrow.style.top = (r.top - 58) + "px";
+      bubble.style.top = Math.max(8, r.top - 60 - bh) + "px";
+    }
+  }
+  function queuePlace(){
+    if(placeQueued) return;
+    placeQueued = true;
+    requestAnimationFrame(place);
+  }
+  function refreshTarget(scroll){
+    if(!active) return;
+    var st = steps[idx];
+    var t = (st && st.target) ? st.target() : null;
+    if(t && !isVis(t)) t = null;
+    curTarget = t;
+    if(scroll && t){
+      var inPop = t.closest && t.closest(".type-pop-overlay");
+      var inMenu = t.closest && t.closest(".menu-drop");
+      if(inMenu){ try { t.scrollIntoView({ block:"nearest" }); } catch(e){} }
+      else if(!inPop){ try { t.scrollIntoView({ block:"center" }); } catch(e){} }
+    }
+    queuePlace();
+  }
+
+  /* ---------- ধাপ চালনা ---------- */
+  function showStep(i){
+    idx = i;
+    var st = steps[i];
+    txtEl.textContent = st.text;
+    countEl.textContent = (i + 1) + "/" + steps.length;
+    backBtn.disabled = (i === 0);
+    nextBtn.textContent = (i === steps.length - 1) ? "শেষ করো" : "Continue";
+    applyState(st);
+    refreshTarget(true);
+    setTimeout(function(){ refreshTarget(false); }, 180);
+    setTimeout(function(){ refreshTarget(false); }, 480);
+  }
+  function startTour(){
+    if(active) return;
+    closeGuide();
+    active = true;
+    startTab = currentTab();
+    layer.hidden = false;
+    showStep(0);
+    play("open");
+  }
+  function endTour(finished){
+    if(!active) return;
+    active = false;
+    layer.hidden = true;
+    curTarget = null;
+    closePops(false);
+    var drop = el("menuDrop"), mb = el("menuBtn");
+    if(drop && mb && !drop.hidden) mb.click();
+    if(startTab) gotoTab(startTab);
+    lsSet(K_DONE, "1");
+    play(finished ? "success" : "close");
+  }
+  nextBtn.addEventListener("click", function(){
+    if(!active) return;
+    if(idx >= steps.length - 1){ endTour(true); return; }
+    play("tab-shift");
+    showStep(idx + 1);
+  });
+  backBtn.addEventListener("click", function(){
+    if(!active || idx <= 0) return;
+    play("tab-shift");
+    showStep(idx - 1);
+  });
+  skipBtn.addEventListener("click", function(){ endTour(false); });
+  /* স্তরের উপর ট্যাপ/স্ক্রল ট্যুর ভাঙে না — সব ধরে নেওয়া হয়, কিছু হয় না (মেনুর বাইরের-ক্লিকে-বন্ধের হ্যান্ডলারেও পৌঁছায় না) */
+  layer.addEventListener("click", function(e){ e.stopPropagation(); });
+  layer.addEventListener("wheel", function(e){ e.preventDefault(); }, { passive:false });
+  layer.addEventListener("touchmove", function(e){ e.preventDefault(); }, { passive:false });
+  window.addEventListener("resize", queuePlace);
+  window.addEventListener("scroll", queuePlace, { capture:true, passive:true });
+  window.khcStartTour = startTour;
+
+  /* ---------- প্রথম ভিজিটে একবার অটো-শুরু : এন্ট্রির পছন্দ (Tag/Login/Demo) হয়ে গেলেই — শেষ/স্কিপ করা থাকলে আর কখনো নয় ---------- */
+  function stateChosen(){
+    return !!(lsGet("khcVisitorTagV1") || lsGet("khcVisitorDemoV1") === "1" ||
+              lsGet("khcAcctV1") || lsGet("khcDataExportV3") || lsGet("khcDataExportV2") ||
+              lsGet("khcAuthTokenV1"));
+  }
+  function maybeAutoStart(){
+    if(active || lsGet(K_DONE) === "1") return;
+    var ep = el("entryPop");
+    if(ep && !ep.hidden) return; /* এন্ট্রির পছন্দ এখনো বাকি — পছন্দ হলেই হুক/রিলোড দিয়ে আবার আসবে */
+    if(!stateChosen()) return;
+    var tries = 0;
+    (function wait(){
+      if(active || lsGet(K_DONE) === "1") return;
+      var ep2 = el("entryPop");
+      if(ep2 && !ep2.hidden) return;
+      if(!document.documentElement.classList.contains("boot-wait") || tries >= 24){ startTour(); return; }
+      tries++;
+      setTimeout(wait, 300);
+    })();
+  }
+  window.khcTourAfterEntry = function(){ setTimeout(maybeAutoStart, 60); };
+  setTimeout(maybeAutoStart, 500);
 })();
 </script>
 </body>
