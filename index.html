@@ -23,6 +23,25 @@
 @font-face{font-family:"Hind Siliguri Med";src:url("https://fonts.gstatic.com/s/hindsiliguri/v14/ijwOs5juQtsyLLR5jN4cxBEoRG_50vQVKwOs1tqhwg.woff2") format("woff2");font-weight:500;font-style:normal;font-display:block;unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1,U+11DF0-11DF1}
 /* ---------- FOUT সমাধান (ব্যবহারকারীর অভিযোগ, 2026-12-12) : আগে font-display:swap থাকায় পেজ খুললেই প্রথমে ব্রাউজারের ডিফল্ট ফন্টে লেখা দেখাত, তারপর Clash/Hind Siliguri লোড হলেই লেখা হঠাৎ বদলে যেত। এখন (১) সব @font-face-এ font-display:block — ফন্ট না আসা পর্যন্ত সেই লেখা অদৃশ্য থাকে, ডিফল্ট ফন্টে কখনোই দেখায় না; (২) head-এর শেষের ছোট স্ক্রিপ্টটা আসল ফন্টগুলো লোড হওয়া পর্যন্ত পুরো অ্যাপটা (শুধু .app — পেছনের কাঠের ব্যাকগ্রাউন্ডটা দেখা যায়) লুকিয়ে রাখে, সর্বোচ্চ ১.২ সেকেন্ড, তার বেশি কখনোই আটকায় না; preload থাকায় ফন্ট সাধারণত প্রায় সাথে সাথেই এসে অ্যাপ দেখা দেয় ---------- */
 html.fonts-wait .app{visibility:hidden}
+/* ---------- প্রথম-খোলার ফ্ল্যাশ সমাধান (ব্যবহারকারীর স্ক্রিনশট, 2026-12-12 22:21) : আগে ফন্ট-গেটটা ১.২ সেকেন্ডেই ছেড়ে দিত — ততক্ষণে সেভ করা প্রোফাইল (আসল TH) আর প্রথম লাইভ ডেটা বসেনি বলে হেডারে ভুল ★NUR★ / Town Hall 8 (ছবি ছাড়া), ডিফল্ট ফন্ট, আর Home টাইলে 0/2 · 0/0 + "তথ্য পাওয়া যাচ্ছে না" ডিফল্টগুলো এক ঝলক দেখা গিয়ে পরে নিজে নিজে ঠিক হতো। এখন বুট-গেট (head-এর স্ক্রিপ্ট, html.boot-wait) তিনটে শর্ত না মেলা পর্যন্ত অ্যাপটা পুরোপুরি লুকিয়ে রাখে আর তার বদলে কাঠের ব্যাকগ্রাউন্ড + স্পিনারের লোডিং অবস্থা দেখায় : (১) আসল ফন্ট লোড, (২) সেভ করা ট্যাগ/প্রোফাইল বসা (সব synchronous বুট-স্ক্রিপ্ট শেষ = DOMContentLoaded), (৩) প্রথম লাইভ ডেটা বসা — অথবা তার আগেই localStorage-এর শেষ-জানা লাইভ ক্যাশ (khcLiveCacheV1) বসে যাওয়া। ক্যাশ থাকলে ভুল ডিফল্ট (TH8 / 0-0 / তথ্য পাওয়া যাচ্ছে না) কখনোই রেন্ডার হয় না — শেষ-জানা আসল মানগুলোই প্রথম পেইন্টে থাকে, তাজা সিঙ্ক এলে সেগুলোই হালনাগাদ হয়। নেট একেবারে না থাকলে সর্বোচ্চ ৬ সেকেন্ডে গেট নিজে থেকে ছেড়ে দেয়, পেজ কখনোই লোডিংয়ে আটকে থাকে না ---------- */
+html.boot-wait .app{visibility:hidden}
+#bootLoader{display:none}
+html.boot-wait #bootLoader{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  position:fixed;inset:0;z-index:200;
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.07) 0 2px, transparent 2px 46px),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.04) 0 1px, transparent 1px 92px),
+    linear-gradient(180deg,#8a5632 0%,#774826 42%,#6e4126 100%);
+}
+.boot-spinner{
+  width:46px;height:46px;border-radius:50%;flex:none;
+  border:5px solid rgba(255,233,160,.25);border-top-color:#f7c545;
+  animation:bootSpin .85s linear infinite;
+}
+@keyframes bootSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.boot-spinner{animation-duration:2.4s}}
+.boot-load-txt{font-family:"Clash","Hind Siliguri",system-ui,sans-serif;font-size:15px;font-weight:700;color:#ffe9a0;text-shadow:0 2px 0 rgba(0,0,0,.65);letter-spacing:.3px}
 :root{
   --wood:#8a5632; --wood-dark:#5e3820; --wood-deep:#3a2414;
   --card:#2b2318; --card-2:#1f1910; --card-top:#332a1d; --card-bot:#251d13;
@@ -1824,14 +1843,26 @@ button,a,select,input,textarea,label,[tabindex],[role="button"],[role="option"],
 .hv-card:focus,.hv-card:focus-visible,.sg-opt:focus,.sg-opt:focus-visible,.type-opt:focus,.type-opt:focus-visible,.lang-opt:focus,.lang-opt:focus-visible,.mx-opt:focus,.mx-opt:focus-visible,.menu-item:focus,.menu-item:focus-visible,.sg-tab:focus,.sg-tab:focus-visible,.type-btn:focus,.type-btn:focus-visible,.mx-btn:focus,.mx-btn:focus-visible,.hv-btn:focus,.hv-btn:focus-visible{outline:none!important}
 </style>
 <script>
-/* FOUT গেট (2026-12-12) : আসল ফন্টগুলো (Clash, Clash Bold, Hind Siliguri, Hind Siliguri Med, Inter) লোড না হওয়া পর্যন্ত অ্যাপ লুকানো থাকে, তাই লোডিংয়ের সময় ডিফল্ট ফন্টের লেখা আর এক মুহূর্তের জন্যও দেখা যায় না। ফন্ট এলেই সাথে সাথে অ্যাপ দেখায়; সর্বোচ্চ অপেক্ষা ১.২ সেকেন্ড — ধীর নেটে ফন্ট দেরি হলেও পেজ তার বেশি আটকে থাকে না। JS বন্ধ থাকলে এই ক্লাসটাই যোগ হয় না, পেজ আগের মতোই খোলে */
+/* বুট-গেট (2026-12-12, প্রথম-খোলার ফ্ল্যাশের চূড়ান্ত সমাধান) : আগের FOUT গেট শুধু ফন্ট পর্যন্ত অপেক্ষা করে ১.২ সেকেন্ডেই অ্যাপ ছেড়ে দিত — তখনো সেভ করা প্রোফাইল (আসল Town Hall) আর প্রথম লাইভ ডেটা বসেনি বলে ভুল ডিফল্টগুলো (★NUR★ / Town Hall 8, ছবি ছাড়া হেডার, War 0/2 · Raid 0/0, "তথ্য পাওয়া যাচ্ছে না") এক ঝলক দেখা যেত। এখন গেটটা তিনটে শর্ত একসাথে মিললেই ছাড়ে : (১) আসল ফন্টগুলো (Clash, Clash Bold, Hind Siliguri, Hind Siliguri Med, Inter) লোড — ফন্ট ৩ সেকেন্ডে না এলে ওই শর্তটা মাফ (font-display:block-এ লেখা তখনো ডিফল্টে দেখায় না); (২) DOMContentLoaded — সব synchronous বুট-স্ক্রিপ্ট শেষ মানেই সেভ করা ট্যাগ/প্রোফাইল হেডারে বসে গেছে; (৩) প্রথম লাইভ ডেটা বসা — applyLive প্রথম সফল সিঙ্কে (অথবা বুটে শেষ-জানা ক্যাশ khcLiveCacheV1 বসার মুহূর্তে) window.khcBootLiveDone() ডাকে। ততক্ষণ অ্যাপ লুকানো থাকে আর কাঠের ব্যাকগ্রাউন্ড + স্পিনার (#bootLoader) দেখায়। সর্বোচ্চ অপেক্ষা ৬ সেকেন্ড — নেট/প্রক্সি উত্তর না দিলে গেট নিজে থেকে ছেড়ে দেয়, ডেটা এলে আগের মতোই নিজে থেকে বসে যায়। JS বন্ধ থাকলে এই ক্লাসটাই যোগ হয় না, পেজ আগের মতোই খোলে */
 (function(){
   var root=document.documentElement;
   root.classList.add("fonts-wait");
-  var shown=false;
-  function show(){ if(shown)return; shown=true; root.classList.remove("fonts-wait"); }
-  var timer=setTimeout(show,1200);
-  function done(){ clearTimeout(timer); show(); }
+  root.classList.add("boot-wait");
+  var shown=false, fontsDone=false, domDone=false, liveDone=false;
+  function check(){
+    if(shown) return;
+    if(fontsDone && domDone && liveDone) show();
+  }
+  function show(){
+    if(shown) return; shown=true;
+    root.classList.remove("fonts-wait");
+    root.classList.remove("boot-wait");
+  }
+  setTimeout(show,6000);
+  setTimeout(function(){ fontsDone=true; check(); },3000);
+  window.khcBootLiveDone=function(){ liveDone=true; check(); };
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){ domDone=true; check(); });
+  else { domDone=true; }
   try{
     if(document.fonts&&document.fonts.load){
       Promise.all([
@@ -1841,13 +1872,14 @@ button,a,select,input,textarea,label,[tabindex],[role="button"],[role="option"],
         document.fonts.load('700 16px "Hind Siliguri"',"বাংলা"),
         document.fonts.load('500 16px "Hind Siliguri Med"',"বাংলা"),
         document.fonts.load('16px "Inter"')
-      ]).then(done,done);
-    }else{ done(); }
-  }catch(e){ done(); }
+      ]).then(function(){ fontsDone=true; check(); },function(){ fontsDone=true; check(); });
+    }else{ fontsDone=true; }
+  }catch(e){ fontsDone=true; }
 })();
 </script>
 </head>
 <body>
+<div id="bootLoader" role="status" aria-label="লোড হচ্ছে"><div class="boot-spinner" aria-hidden="true"></div><div class="boot-load-txt">লোড হচ্ছে…</div></div>
 <div class="app">
 
   <div id="appMain" class="on">
@@ -6419,11 +6451,19 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
       "Wizard": "assets/ef9f53af7fc1.webp", "Wizard Tower": "assets/266b1f25ca8b.webp", "Workshop": "assets/0ba3c65f5a0d.webp",
       "X-Bow": "assets/41323319f35d.webp", "Yeti": "assets/1c223e3f444d.webp"
     };
+    /* ---------- Town Hall-এর লেভেল-ভিত্তিক ছবি (লাইভ-যাচাই ফিক্স, 2026-12-12) : আগে khcLevelImgFor "assets/town-hall-" + lvl + ".webp" টেমপ্লেট দিয়ে পথ বানাত — ওই dynamic পথটা live/export বিল্ডে ধরা পড়ে না বলে Mine → Buildings-এর Town Hall সারির আইকন আর খোলা কার্ডের Level সারির (যেমন Level 11 / Current) আইকন দুটোই ফাঁকা (খালি, ভাঙা-চিহ্নও নয় — onerror-এ লুকিয়ে যায়) থাকত, বাকি সব আইটেমের literal পথ ঠিক আসত। এখন প্রতিটা লেভেলের পথ literal ম্যাপে (TOWN_HALL_IMG) — সবগুলোই top-level assets/-এ আসল ফাইল (1–19 যাচাই করা); ম্যাপে না থাকা লেভেলে অফিসিয়াল বেস ছবিটাই (assets/67fad40daee0.webp, EXPORT_IMG-র Town Hall পথটাই) ফলব্যাক, তাই আইকন কখনোই ফাঁকা থাকে না ---------- */
+    var TOWN_HALL_IMG = {
+      1: "assets/fdcb085428cd.webp", 2: "assets/a791fee70804.webp", 3: "assets/3d424f85cc45.webp", 4: "assets/a55257e72c7c.webp",
+      5: "assets/6cbfdec62b29.webp", 6: "assets/23b6964e8c40.webp", 7: "assets/1a9e954e649b.webp", 8: "assets/5d359ee9187d.webp",
+      9: "assets/fb962359d37e.webp", 10: "assets/32e82e537ad2.webp", 11: "assets/8fe958b8a374.webp", 12: "assets/d837309f24dd.webp",
+      13: "assets/34c231de8ed4.webp", 14: "assets/0b24d0d3b758.webp", 15: "assets/0ce2002572cc.webp", 16: "assets/fb0979bfb75f.webp",
+      17: "assets/67fad40daee0.webp", 18: "assets/524e8ada53a3.webp", 19: "assets/ec3719ef1c7d.webp"
+    };
     function khcLevelImgFor(name, lvl){
       var e = LEVEL_IMG[name];
       if(!e || !lvl) return null;
       if(e[1].indexOf(lvl) < 0) return null;
-      if(name === "Town Hall") return "assets/town-hall-" + lvl + ".webp";
+      if(name === "Town Hall") return TOWN_HALL_IMG[lvl] || "assets/67fad40daee0.webp";
       return LEVEL_BASE_IMG[name] || EXPORT_IMG[name] || null;
     }
     /* আইটেমের গ্লোবাল সর্বোচ্চ লেভেলের ছবি — LEVEL_IMG-তে ওই আইটেমের যেসব লেভেলের রেন্ডার আছে তার সবচেয়ে উঁচুটাই; লেভেল-ভিত্তিক রেন্ডারই না থাকলে null। (Mine-এর ক্যাটাগরি চিপ এখন অ্যাকাউন্টের TH-ক্যাপ অনুযায়ী ছবি বাছে — renderMxCards দেখো — তাই চিপে এটা আর লাগে না) */
@@ -13713,6 +13753,10 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
     function applyLive(data){
       if(!data || data.ok !== true) return;
       khcLastLive = data;
+      /* শেষ-জানা লাইভ ক্যাশ (প্রথম-খোলার ফ্ল্যাশের সমাধান, 2026-12-12) : প্রতিটা সফল সিঙ্কের payload-টা localStorage-এ রেখে দেওয়া হয় — পরের বার পেজ খুললে বুটেই এই ক্যাশটাই applyLive দিয়ে বসে যায়, তাই তাজা সিঙ্ক আসার আগ পর্যন্তও Home টাইলে শেষ-জানা আসল War/Raid মানই থাকে, বানানো TH8 / 0-0 / "তথ্য পাওয়া যাচ্ছে না" ডিফল্ট কখনোই দেখা যায় না। ভিজিটরের অন্য ক্ল্যানের payload এই ক্যাশে যায় না (ওটা KING HAPPY CLAN-এর ডিফল্ট সিঙ্কেরই ক্যাশ) */
+      try { if(!khcVisitorOtherClanTag()) localStorage.setItem("khcLiveCacheV1", JSON.stringify(data)); } catch(e){}
+      /* বুট-গেটের লাইভ-শর্ত : প্রথম ডেটা (তাজা সিঙ্ক বা বুট-ক্যাশ) বসে গেলেই গেটকে জানানো হয় — ফন্ট + প্রোফাইল তৈরি থাকলে অ্যাপ তখনই দেখা দেয় */
+      try { if(window.khcBootLiveDone) window.khcBootLiveDone(); } catch(e){}
       try {
         if(data.clan && typeof data.clan.members === "number") lastClanMembers = data.clan.members;
         if(data.clan && Array.isArray(data.clan.memberList) && data.clan.memberList.length) khcClanMembers = data.clan.memberList;
@@ -13897,6 +13941,16 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
       warTotalMs = khcBootSignup - Date.UTC(khcBootSd.getUTCFullYear(), khcBootSd.getUTCMonth() - 1, 1, 8, 0, 0, 0);
       warStaticText = null;
       khcTickAll();
+    } catch(e){}
+    /* বুটে শেষ-জানা লাইভ ক্যাশটাই আগে বসে (প্রথম-খোলার ফ্ল্যাশের সমাধান, 2026-12-12) : আগের সেশনের সফল সিঙ্কের payload (khcLiveCacheV1) থাকলে সেটাই applyLive দিয়ে বসিয়ে দেওয়া হয় — Home টাইল/সারি, Clan কার্ড, Members — সব জায়গায় প্রথম পেইন্ট থেকেই শেষ-জানা আসল মান থাকে, স্ট্যাটিক ডিফল্ট (War 0/2 · Raid 0/0 · "তথ্য পাওয়া যাচ্ছে না") এক মুহূর্তের জন্যও রেন্ডার হয় না; applyLive বুট-গেটের লাইভ-শর্তটাও মিটিয়ে দেয় বলে ক্যাশ থাকলে অ্যাপ ফন্ট+প্রোফাইল তৈরি হলেই দেখা দেয়, তাজা সিঙ্কের অপেক্ষা করে না। তাজা fetchLive() ঠিক পরেই চলে আর এলে মানগুলো হালনাগাদ হয়ে যায়। ভিজিটরের অন্য ক্ল্যানে ক্যাশ বসে না (ওটা KING HAPPY CLAN-এর payload) — তার ডেটা প্রথম clanTag সিঙ্কেই আসে, গেট ততক্ষণ লোডিংই দেখায় */
+    try {
+      if(!khcVisitorOtherClanTag()){
+        var khcBootCache = localStorage.getItem("khcLiveCacheV1");
+        if(khcBootCache){
+          var khcBootData = JSON.parse(khcBootCache);
+          if(khcBootData && khcBootData.ok === true) applyLive(khcBootData);
+        }
+      }
     } catch(e){}
     fetchLive();
     setInterval(fetchLive, KHC_REFRESH_MS);
