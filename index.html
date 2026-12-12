@@ -1845,6 +1845,11 @@ button,a,select,input,textarea,label,[tabindex],[role="button"],[role="option"],
             <span class="lab-bn"><span class="t">Switch</span></span><span class="lab-en t">Switch</span>
             <span class="mi-acct-name" id="miSwitchAcct">★NUR★</span>
           </button>
+          <button type="button" class="menu-item" id="miTag" role="menuitem" aria-haspopup="dialog" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.4" fill="currentColor" stroke="none"/></svg>
+            <span class="lab-bn">আমার ট্যাগ</span><span class="lab-en t">My Tag</span>
+            <span class="mi-acct-name" id="miTagCur"></span>
+          </button>
           <button type="button" class="menu-item" id="miLang" role="menuitem" aria-haspopup="dialog">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9Z"/></svg>
             <span class="lab-bn">ভাষা</span><span class="lab-en t">Language</span>
@@ -1931,6 +1936,16 @@ button,a,select,input,textarea,label,[tabindex],[role="button"],[role="option"],
     <div class="view" id="view-attacks" role="tabpanel" aria-label="Attacks">
       
 
+      <!-- ============ CLAN : ভিজিটরের নিজের ক্ল্যান কার্ড (Step 1, 2026-12-12 — শুধু ভিজিটর মোডে অন্য ক্ল্যানের ট্যাগ দিয়ে ঢুকলেই দেখা যায় : War কার্ড দুটোর বদলে এই কার্ডে তার নিজের ক্ল্যানের নাম/লেভেল/ট্যাগ (লাইভ /api/player থেকে) ; ওই ক্ল্যানের War/Members লাইভ তথ্য প্রক্সি দেয় না বলে Members কার্ড নিচে তার "তথ্য পাওয়া যাচ্ছে না" অবস্থাতেই থাকে — KING HAPPY CLAN-এর ডেটা এখানে কখনো বসে না) ============ -->
+      <section class="card sg-panel visitor-clan-card" id="visitorClanCard" hidden aria-label="তোমার ক্ল্যান">
+        <div class="evtl-head"><span class="lab">Clan</span><span class="evtl-range" id="visitorClanTag"></span></div>
+        <div class="evtl-box">
+          <div class="visitor-clan-name t" id="visitorClanName"></div>
+          <p class="note bn" id="visitorClanMeta" style="margin-top:2px"></p>
+          <p class="note bn" style="margin-top:6px">এই ক্ল্যানের War আর Members-এর লাইভ তথ্য এখনো এই ড্যাশবোর্ডে আসে না — তোমার নিজের ভিলেজের তথ্য Home, Build আর Mine ট্যাবে লাইভ দেখা যাবে।</p>
+        </div>
+      </section>
+
       <div class="war-swipe" id="warSwipe">
         <div class="war-swipe-track" id="warSwipeTrack">
       <section class="card war-bg war-slide" aria-label="Current war">
@@ -1990,13 +2005,13 @@ button,a,select,input,textarea,label,[tabindex],[role="button"],[role="option"],
           <button type="button" class="mx-cat-chip" data-mxcat="buildings" aria-haspopup="dialog"><span class="mx-cat-fill"></span><img loading="lazy" decoding="async" class="mx-cat-ic" src="assets/b003d18ad3a5.webp" alt="" /><span class="mx-cat-name">Buildings</span><span class="mx-cat-right"><span class="mx-cat-pct">—</span></span></button>
           <button type="button" class="mx-cat-chip" data-mxcat="walls" aria-haspopup="dialog"><span class="mx-cat-fill"></span><img loading="lazy" decoding="async" class="mx-cat-ic" src="assets/d50b8cc541da.webp" alt="" /><span class="mx-cat-name">Walls</span><span class="mx-cat-right"><span class="mx-cat-pct">—</span></span></button>
           <button type="button" class="mx-cat-chip" data-mxcat="heroes" aria-haspopup="dialog"><span class="mx-cat-fill"></span><img loading="lazy" decoding="async" class="mx-cat-ic" src="assets/49bea7812893.webp" alt="" /><span class="mx-cat-name">Heroes</span><span class="mx-cat-right"><span class="mx-cat-pct">—</span></span></button>
-          <button type="button" class="mx-cat-chip" data-mxcat="lab" aria-haspopup="dialog"><span class="mx-cat-fill"></span><img loading="lazy" decoding="async" class="mx-cat-ic" src="assets/fd5a96c9667e.webp" alt="" /><span class="mx-cat-name">Lab</span><span class="mx-cat-right"><span class="mx-cat-pct">—</span></span></button>
+          <button type="button" class="mx-cat-chip" data-mxcat="lab" aria-haspopup="dialog"><span class="mx-cat-fill"></span><img loading="lazy" decoding="async" class="mx-cat-ic" src="assets/157c9bde8755.webp" alt="" /><span class="mx-cat-name">Lab</span><span class="mx-cat-right"><span class="mx-cat-pct">—</span></span></button>
           <button type="button" class="mx-cat-chip" data-mxcat="equipment" aria-haspopup="dialog"><span class="mx-cat-fill"></span><img loading="lazy" decoding="async" class="mx-cat-ic" src="assets/d718e206e6fd.webp" alt="" /><span class="mx-cat-name">Equipment</span><span class="mx-cat-right"><span class="mx-cat-pct">—</span></span></button>
           <button type="button" class="mx-cat-chip" data-mxcat="helpers" aria-haspopup="dialog"><span class="mx-cat-fill"></span><img loading="lazy" decoding="async" class="mx-cat-ic" src="assets/f4d3c95c24c4.webp" alt="" /><span class="mx-cat-name">Helpers</span><span class="mx-cat-right"><span class="mx-cat-pct">—</span></span></button>
-          <button type="button" class="mx-cat-chip" data-mxcat="army" data-mxvil="builder" aria-haspopup="dialog" hidden><span class="mx-cat-fill"></span><img loading="lazy" decoding="async" class="mx-cat-ic" src="assets/e71f577b1bb1.webp" alt="" /><span class="mx-cat-name">Army</span><span class="mx-cat-right"><span class="mx-cat-pct">—</span></span></button>
-          <button type="button" class="mx-cat-chip" data-mxcat="defense" data-mxvil="builder" aria-haspopup="dialog" hidden><span class="mx-cat-fill"></span><img loading="lazy" decoding="async" class="mx-cat-ic" src="assets/0a745086fc37.webp" alt="" /><span class="mx-cat-name">Defense</span><span class="mx-cat-right"><span class="mx-cat-pct">—</span></span></button>
-          <button type="button" class="mx-cat-chip" data-mxcat="hero" data-mxvil="builder" aria-haspopup="dialog" hidden><span class="mx-cat-fill"></span><img loading="lazy" decoding="async" class="mx-cat-ic" src="assets/95b5ad9d41c6.webp" alt="" /><span class="mx-cat-name">Hero</span><span class="mx-cat-right"><span class="mx-cat-pct">—</span></span></button>
-          <button type="button" class="mx-cat-chip" data-mxcat="resource" data-mxvil="builder" aria-haspopup="dialog" hidden><span class="mx-cat-fill"></span><img loading="lazy" decoding="async" class="mx-cat-ic" src="assets/51a4fbb3dc8b.webp" alt="" /><span class="mx-cat-name">Resource</span><span class="mx-cat-right"><span class="mx-cat-pct">—</span></span></button>
+          <button type="button" class="mx-cat-chip" data-mxcat="army" data-mxvil="builder" aria-haspopup="dialog" hidden><span class="mx-cat-fill"></span><img loading="lazy" decoding="async" class="mx-cat-ic" src="assets/768f23e8823f.webp" alt="" /><span class="mx-cat-name">Army</span><span class="mx-cat-right"><span class="mx-cat-pct">—</span></span></button>
+          <button type="button" class="mx-cat-chip" data-mxcat="defense" data-mxvil="builder" aria-haspopup="dialog" hidden><span class="mx-cat-fill"></span><img loading="lazy" decoding="async" class="mx-cat-ic" src="assets/7f2ad264f2e7.webp" alt="" /><span class="mx-cat-name">Defense</span><span class="mx-cat-right"><span class="mx-cat-pct">—</span></span></button>
+          <button type="button" class="mx-cat-chip" data-mxcat="hero" data-mxvil="builder" aria-haspopup="dialog" hidden><span class="mx-cat-fill"></span><img loading="lazy" decoding="async" class="mx-cat-ic" src="assets/cf6f63ce4e34.webp" alt="" /><span class="mx-cat-name">Hero</span><span class="mx-cat-right"><span class="mx-cat-pct">—</span></span></button>
+          <button type="button" class="mx-cat-chip" data-mxcat="resource" data-mxvil="builder" aria-haspopup="dialog" hidden><span class="mx-cat-fill"></span><img loading="lazy" decoding="async" class="mx-cat-ic" src="assets/1b2b6d2abcc6.webp" alt="" /><span class="mx-cat-name">Resource</span><span class="mx-cat-right"><span class="mx-cat-pct">—</span></span></button>
         </div>
         <!-- ============ MINE : Maxed-এর কালো বক্স (ব্যবহারকারীর নির্দেশ, 2026-12-11) — আলাদা Maxed কার্ডটা আর নেই; শুধু ভিতরের কালো বক্সটাই (৪টা ছবির বক্স + তার background) এই কার্ডের ভিতরে চিপগুলোর নিচে বসে। সিলেক্ট করা village-এর Maxed আইটেমই এখানে আসে (JS renderMxCards); Maxed আইটেম একটাও না থাকলে বক্সটা থাকে না (JS hidden করে দেয়); শেষ টাইলের "+N" বাটনে ক্লিক করলে সব Maxed আইটেমের পপআপ (#mxCatPop) খোলে ============ -->
         <div class="mx-maxed-box" id="mxMaxedBox">
@@ -2327,6 +2342,41 @@ button,a,select,input,textarea,label,[tabindex],[role="button"],[role="option"],
     if(!interactive && now - lastTouchEnd <= 300) e.preventDefault();
     lastTouchEnd = now;
   }, {passive:false});
+})();
+</script>
+<script>
+/* ============================================================================
+   ভিজিটর মোডের লাইভ-সিঙ্ক গার্ড (Step 1 — প্রথম-ভিজিট ট্যাগ এন্ট্রি, 2026-12-12)
+   সেভ করা ভিজিটর ট্যাগ (khcVisitorTagV1) থাকলে আর সেই প্লেয়ারের ক্ল্যান
+   KING HAPPY CLAN (#GURQ9QGV) না হলে, প্রক্সির /api/coc আর /api/chain
+   (দুটোই শুধু KING HAPPY CLAN-এর clan ডেটা দেয় — ট্যাগ/ক্ল্যান প্যারামিটার
+   নেয় না, যাচাই করা) এই পেজে আটকে দেওয়া হয় : নইলে ভিজিটরের Clan ট্যাবে
+   তার নিজের ক্ল্যানের বদলে KING HAPPY CLAN-এর Members/War বসে যেত, আর ওই
+   ডেটার উপর চলা localStorage হিসাবগুলোও (contribution/activity) ভরে যেত।
+   আটকানো fetch-এ null JSON ফেরে — লাইভ স্তর সেটা "ডেটা আসেনি" হিসেবেই নেয়,
+   তাই Clan-নির্ভর সব অংশ পেজের নিজের "তথ্য পাওয়া যাচ্ছে না" অবস্থাতেই থাকে।
+   প্লেয়ারের নিজের ডেটা /api/player দিয়ে আগের মতোই আসে (ওটা আটকানো নয়)।
+   Demo / মালিক মোডে (ভিজিটর ট্যাগ নেই) এই গার্ড একদমই চলে না — পেজ হুবহু
+   আগের মতোই। ভিজিটরের ক্ল্যান KING HAPPY CLAN হলে গার্ড লাগে না, কারণ
+   /api/coc-র ডেটা তখন সত্যিই তার নিজের ক্ল্যানেরই।
+   ============================================================================ */
+(function(){
+  try {
+    var vt = localStorage.getItem("khcVisitorTagV1");
+    if(!vt) return;
+    var vc = localStorage.getItem("khcVisitorClanV1");
+    if(vc && String(vc).toUpperCase() === "#GURQ9QGV") return;
+    var origFetch = window.fetch;
+    if(typeof origFetch !== "function") return;
+    window.fetch = function(input, init){
+      var url = "";
+      try { url = (typeof input === "string") ? input : ((input && input.url) || ""); } catch(e){ url = ""; }
+      if(/coc-api-proxy\.vercel\.app\/api\/(coc|chain)(\?|#|$)/.test(url)){
+        return Promise.resolve(new Response("null", { status: 200, headers: { "Content-Type": "application/json" } }));
+      }
+      return origFetch.call(window, input, init);
+    };
+  } catch(e){}
 })();
 </script>
 <script>
@@ -4255,7 +4305,16 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
         var arrW = data.parts[tgW];
         if(Array.isArray(arrW)) partsW[String(tgW).toUpperCase()] = arrW.slice();
       });
-      var nextW = { windowStart: data.windowStart, totals: totalsW, parts: partsW };
+      /* watcher-এর নিজের window-শুরুর মোট (base) আর শেষ হালনাগাদের মুহূর্ত (updatedAt)-ও জমা থাকে — local ইতিহাস না থাকা (fresh) ব্রাউজারে chain আর সময়ের একমাত্র আসল উৎস এই দুটোই (khcWatcherFreshData / khcWatcherTimeFor দেখো); base না এলে খালি object-ই থাকে, তখন fresh পথটা নিজে থেকেই বন্ধ থাকে */
+      var baseW = {};
+      if(data.base && typeof data.base === "object" && !Array.isArray(data.base)){
+        Object.keys(data.base).forEach(function(tgB){
+          var vB = data.base[tgB];
+          if(typeof vB === "number" && isFinite(vB)) baseW[String(tgB).toUpperCase()] = vB;
+        });
+      }
+      var updW = (typeof data.updatedAt === "number" && isFinite(data.updatedAt) && data.updatedAt > 0) ? data.updatedAt : 0;
+      var nextW = { windowStart: data.windowStart, totals: totalsW, parts: partsW, base: baseW, updatedAt: updW };
       if(khcChainWatcher && JSON.stringify(khcChainWatcher) === JSON.stringify(nextW)) return false;
       /* শেষ contribution-এর সময়ের হিসাব (khcContribLastV1 — watcher পথ) : আগের watcher data থাকলে, যেই member-এর মোট আগের watcher মোটের চেয়ে বেড়েছে, তার বাড়তিটা এই fetch-এই ধরা পড়ল — সময়টা watcher-এর updatedAt (আসল সংখ্যা হলে আর চলতি window-র ভিতরে হলে), না হলে ধরা পড়ার এখনকার মুহূর্ত। প্রথম watcher data-তে (আগের data-ই নেই) কারো সময় জমে না — সেটা প্রথম দেখা, বাড়তি ধরা পড়া নয়, বানানো সময় বসে না */
       var prevWatch = khcChainWatcher;
@@ -4292,23 +4351,75 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
       var total = w.totals[tg];
       if(typeof total !== "number" || !isFinite(total)) return null;
       var entry = (khcContribWin.byTag) ? khcContribWin.byTag[tg] : null;
-      if(!entry || typeof entry.baseInc !== "number" || !isFinite(entry.baseInc)) return null;
+      if(!entry || typeof entry.baseInc !== "number" || !isFinite(entry.baseInc)) return khcWatcherFreshParts(m);
       var decBase = (khcContribBase && khcContribBase.byTag && typeof khcContribBase.byTag[tg] === "number" && isFinite(khcContribBase.byTag[tg])) ? khcContribBase.byTag[tg] : null;
-      if(decBase === null) return null;
+      if(decBase === null) return khcWatcherFreshParts(m);
       var sum = 0;
       for(var pi = 0; pi < parts.length; pi++){
         var pv = parts[pi];
         if(typeof pv !== "number" || !isFinite(pv) || !(pv > 0)) return null;
         sum += pv;
       }
-      if(sum !== total - (decBase + entry.baseInc)) return null;
+      if(sum !== total - (decBase + entry.baseInc)) return khcWatcherFreshParts(m);
       return parts;
+    }
+    /* ---------- Fresh (local ইতিহাস-ছাড়া) ব্রাউজারের watcher পথ (ব্যবহারকারীর অভিযোগে সংযোজন, 2026-12-12) : উপরের কঠোর dedupe-টা local store-গুলোর (Dec-8 baseline seed + window store-এর baseInc) উপর দাঁড়িয়ে — fresh ব্রাউজারে window store চলতি window-তেই তৈরি হয় (seedKey === key) আর প্রথম দেখায় entry lump হিসেবে seed হয়, Dec-8 seed-ও watcher-এর window-শুরুর মোটের সঙ্গে মেলে না, তাই dedupe সবসময় ব্যর্থ হয়ে কার্ডে শুধু একটা lump সংখ্যা দেখাত, সময়ও আসত না (লাইভ লিংকের স্ক্রিনশটে হুবহু এই অবস্থা)। এই পথটা শুধু তখনই খোলে যখন ওই member-এর আসল local ইতিহাসই নেই (window store চলতি window-তে তৈরি / ওই ট্যাগের entry-ই নেই / Dec-8 baseline-ই নেই) — local ইতিহাস থাকা ব্রাউজারে (যেমন এই ড্যাশবোর্ডের নিয়মিত ব্রাউজার) আচরণ হুবহু আগের মতোই, এই পথ কখনোই চলে না। যাচাই পুরোটাই watcher-এর নিজের আসল ডেটা দিয়ে : (ক) watcher-এর windowStart চলতি window-র শুরুর সঙ্গে মেলে, (খ) watcher-এর parts-এর যোগফল হুবহু watcher-এর totals − watcher-এর base (একই payload-এর window-শুরুর মোট), (গ) member-এর লাইভ capitalContributions watcher-এর totals-এর সঙ্গে হুবহু মেলে (লাইভ মান জানা থাকলে) — একটা শর্তও না মিললে null, তখন আগের local হিসাবই থাকে; বানানো সংখ্যা/সময় কখনোই বসে না ---------- */
+    function khcWatcherFreshData(m){
+      var w = khcChainWatcher;
+      if(!w || !w.base || typeof w.base !== "object" || !w.totals || !w.parts) return null;
+      var wKey = khcContribWindowStartMs(Date.now());
+      if(w.windowStart !== wKey) return null;
+      var tg = String((m && m.tag) || "").toUpperCase();
+      if(!tg) return null;
+      var localAbsent = false;
+      try {
+        if(!khcContribWin || khcContribWin.seedKey === khcContribWin.key) localAbsent = true;
+        else if(!khcContribWin.byTag || !khcContribWin.byTag[tg]) localAbsent = true;
+        else if(!khcContribBase || !khcContribBase.byTag || typeof khcContribBase.byTag[tg] !== "number") localAbsent = true;
+      } catch(e){ localAbsent = false; }
+      if(!localAbsent) return null;
+      var baseF = w.base[tg];
+      var totalF = w.totals[tg];
+      if(typeof baseF !== "number" || !isFinite(baseF)) return null;
+      if(typeof totalF !== "number" || !isFinite(totalF)) return null;
+      var partsF = w.parts[tg];
+      if(!Array.isArray(partsF)) return null;
+      var sumF = 0;
+      for(var fi = 0; fi < partsF.length; fi++){
+        var pvF = partsF[fi];
+        if(typeof pvF !== "number" || !isFinite(pvF) || !(pvF > 0)) return null;
+        sumF += pvF;
+      }
+      if(sumF !== totalF - baseF) return null;
+      if(m && typeof m.capitalContributions === "number" && isFinite(m.capitalContributions) && m.capitalContributions !== totalF) return null;
+      return { parts: partsF, inc: totalF - baseF };
+    }
+    function khcWatcherFreshParts(m){
+      var fd = khcWatcherFreshData(m);
+      return (fd && fd.parts.length) ? fd.parts : null;
+    }
+    /* Fresh পথে সময়ের উৎস : local stamp (khcContribLastV1) না থাকলে, watcher chain-টাই যেই member-এর কার্ডে দেখাচ্ছে শুধু তার বেলায় watcher-এর নিজের শেষ হালনাগাদের মুহূর্তটাই (updatedAt — আসল সার্ভার timestamp, চলতি window-র ভিতরে আর ভবিষ্যতে নয় হলেই) সময় হিসেবে আসে; ধাপই নেই এমন member-এর কোনো সময় বসে না — বানানো সময় কখনোই নয় */
+    function khcWatcherTimeFor(m){
+      var w = khcChainWatcher;
+      if(!w) return 0;
+      var ua = w.updatedAt;
+      if(typeof ua !== "number" || !isFinite(ua) || !(ua > 0)) return 0;
+      var nowT = Date.now();
+      if(ua > nowT + 60000) return 0;
+      if(ua < khcContribWindowStartMs(nowT)) return 0;
+      if(!khcWatcherPartsFor(m)) return 0;
+      return ua;
     }
     /* কার্ডের মুখে লাইন দেখানো/লাল রঙের ভিত্তি (renderMembers-এর cInc) : watcher parts dedupe পেরোলে তার যোগফলটাই চলতি window-র বাড়া (main sync-এর আগেই লাইনটা মুখে আসে), না পেরোলে আগের local window-বৃদ্ধিই (khcContribWinIncrease — এটা আগে ডাকা হয় যাতে window বদল/প্রথম entry ঠিক হয়ে local baseline তৈরি থাকে) */
     function khcContribDisplayIncrease(m){
       var wInc = khcContribWinIncrease(m);
       var wp = khcWatcherPartsFor(m);
       var dispInc = wp ? wp.reduce(function(a, p){ return a + p; }, 0) : wInc;
+      /* fresh ব্রাউজারে (local ইতিহাস নেই) watcher parts খালি হলেও watcher-এর নিজের হিসাবটাই (totals − base) window-বৃদ্ধি — 0 হলে লাইনটা Space-এর মতোই মুখে থাকে না, stale local lump দেখায় না (khcWatcherFreshData-র নোট দেখো) */
+      if(!wp){
+        var fdD = khcWatcherFreshData(m);
+        if(fdD) dispInc = fdD.inc;
+      }
       /* display পথে কোনো stamp বসে না (সংশোধন, 2026-12-12) : আগের reconciliation এখানেই সবাইকে একই Date.now() দিয়ে stamp দিত বলে সবার পাশে একই সময় দেখাত। এখন stamp বসে শুধু sync/watcher-এ known total-এর চেয়ে আসল বাড়তি ধরা পড়লে (khcNoteContribIncrease) — প্রথম দেখায় শুধু known seed হয়। এখানে শুধু known seed-টা নিশ্চিত করা হয় (stamp ছাড়া), যাতে পরে আসল বাড়তি ঠিকমতো ধরা পড়ে */
       if(m && typeof m.capitalContributions === "number" && isFinite(m.capitalContributions)){
         var tgD2 = String(m.tag || "").toUpperCase();
@@ -4335,6 +4446,12 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
       /* watcher parts dedupe-এর সব শর্ত মিললে local chain-এর বদলে সেটাই দেখায় (display override মাত্র — localStorage-এ কিছু লেখা হয় না); না মিললে নিচের আগের local হিসাবই হুবহু চলে */
       var wp = khcWatcherPartsFor(m);
       if(wp) return khcFmtContribChain(wp);
+      /* fresh ব্রাউজারে watcher-এর নিজের হিসাব থাকলে সেটাই মান (ধাপ থাকলে chain, না থাকলে totals − base-এর একক মান / 0) — stale local lump নয় */
+      var fdV = khcWatcherFreshData(m);
+      if(fdV){
+        if(fdV.parts.length) return khcFmtContribChain(fdV.parts);
+        return '<span class="contrib-last">' + khcFmtContribPart(fdV.inc) + "</span>";
+      }
       if(wInc === null) return "—";
       if(!wInc) return "0";
       var tg = String((m && m.tag) || "").toUpperCase();
@@ -8576,6 +8693,8 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
       var raidLineDrop = raidOnFace ? '' : raidLine.replace('<div class="mem-line', '<div class="mem-line mem-undone');
       /* লেবেলের ঠিক পাশে শেষ contribution-এর সময় (ব্যবহারকারীর সর্বশেষ নির্দেশ, 2026-12-12) : শুধু আসল ধরা-পড়া সময় থাকলেই (khcContribLastTs > 0 — khcContribLastV1) আর এই window-তে contribution দেখানো হলেই (showContrib) বসে, হুবহু "7.33 PM" রূপে — শুধু সময়টাই, তারিখ নয় (khcContribTimeText — ডট, কোলন নয়), Inter ফন্টে (.contrib-time); সময় জানা না থাকলে লেবেলের পাশে বাড়তি কিছুই বসে না — বানানো সময় কখনোই নয়। ডানদিকের chain-সংখ্যা (khcContribValue) আগের মতোই থাকে */
       var cTs = (showContrib && typeof khcContribLastTs === "function") ? khcContribLastTs(m) : 0;
+      /* local stamp না থাকলে (fresh ব্রাউজার) সময়টা watcher-এর আসল updatedAt থেকেই আসে — শুধু যেই member-এর watcher chain কার্ডে দেখাচ্ছে তার বেলায়ই (khcWatcherTimeFor); তাও না থাকলে সময় বসে না — বানানো সময় কখনোই নয় */
+      if(!cTs && showContrib && typeof khcWatcherTimeFor === "function"){ try { cTs = khcWatcherTimeFor(m); } catch(e){ cTs = 0; } }
       var cWhen = "";
       if(cTs > 0){ try { cWhen = khcContribTimeText(cTs); } catch(e){ cWhen = ""; } }
       var contribLine = '<div class="mem-line contrib-line' + (showContrib ? '' : ' mem-undone') + cCls + '"><span>Con. in Clan' + (cWhen ? ' <span class="contrib-time">· ' + memEsc(cWhen) + '</span>' : '') + '</span><b>' + khcContribValue(m) + '</b></div>';
@@ -14380,6 +14499,313 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
     }).observe(el, { attributes: true, attributeFilter: ["hidden"] });
   });
   khcWatch(document.getElementById("menuDrop"), "drawer", "close", true);
+})();
+</script>
+<style>
+/* ---------- প্রথম-ভিজিট এন্ট্রি + ভিজিটর মোড (Step 1, 2026-12-12) : স্টাইল শুধু নতুন অংশগুলোর — বাকি ড্যাশবোর্ডের কোনো স্টাইলে হাত পড়ে না ---------- */
+#miTag[hidden]{display:none}
+#visitorClanCard[hidden]{display:none}
+.visitor-clan-name{font-size:20px;color:#fff;line-height:1.25}
+#entryPop .type-pop{max-width:640px}
+.entry-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.entry-card{background:rgba(255,255,255,.05);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.entry-card h3{font-family:"Clash Bold","Clash","Hind Siliguri",sans-serif;font-size:16px;color:#fff;margin:0;line-height:1.2}
+.entry-tag-input{width:100%;background:#241708;border:2px solid #20160c;border-radius:10px;color:#fff;font-family:"Clash","Hind Siliguri",sans-serif;font-size:16px;line-height:1.3;padding:10px 12px;text-transform:uppercase;box-shadow:inset 0 3px 8px rgba(0,0,0,.6)}
+.entry-tag-input::placeholder{color:rgba(255,255,255,.38)}
+.entry-guide{font-size:12.5px;line-height:1.55;color:var(--mute);font-weight:600}
+.entry-card .btn{min-height:48px;font-size:16px;margin-top:auto}
+.entry-login{background:linear-gradient(#5d4930,#4c3a24);border-color:#2b1e0f;color:#fff;box-shadow:0 4px 0 #241708, inset 0 2px 0 rgba(255,255,255,.18)}
+.entry-login[disabled]{opacity:.55;cursor:not-allowed;filter:grayscale(.35)}
+.entry-demo{display:block;width:100%;margin-top:12px;background:none;border:0;color:#ffe9a0;font-family:"Hind Siliguri",sans-serif;font-weight:700;font-size:14.5px;line-height:1.4;padding:10px 6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.entry-close{display:block;margin:2px auto 0;background:none;border:0;color:#fff;font-family:"Hind Siliguri",sans-serif;font-weight:700;font-size:14px;line-height:1.4;padding:8px 14px;cursor:pointer;opacity:.85}
+.entry-close[hidden]{display:none}
+.entry-demo[hidden]{display:none}
+</style>
+<!-- ============ প্রথম-ভিজিট এন্ট্রি (Step 1, 2026-12-12) : সেভ করা প্লেয়ার ট্যাগ না থাকলে ড্যাশবোর্ড প্রিভিউয়ের উপর এই পপআপ আসে — বামে Player Tag (নিজের ট্যাগ দিলে নিজের ভিলেজ/ক্ল্যানের ড্যাশবোর্ড), ডানে Login (পরের ধাপে আসবে — এখন নিষ্ক্রিয় প্লেসহোল্ডার, কোনো auth নেই), নিচে Demo (ট্যাগ ছাড়া KING HAPPY CLAN-এর ড্যাশবোর্ড হুবহু আগের মতো)। মেনুর "আমার ট্যাগ" আইটেম থেকেও এই একই পপআপ খোলে (তখন বন্ধ করার বাটনসহ) — ট্যাগ বদলানো/সরানো ওখান থেকেই। চালনার JS একদম নিচের আলাদা স্ক্রিপ্টে ============ -->
+<div class="type-pop-overlay" id="entryPop" hidden>
+  <div class="type-pop" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
+    <div class="type-pop-inner">
+      <div class="pop-title t" id="entryTitle">তোমার ড্যাশবোর্ড</div>
+      <p class="pop-text bn">নিজের Player Tag দিলেই তোমার নিজের ভিলেজ আর ক্ল্যানের ড্যাশবোর্ড খুলবে।</p>
+      <div class="entry-grid">
+        <section class="entry-card" aria-label="Player Tag দিয়ে ঢোকো">
+          <h3 class="t">Player Tag</h3>
+          <input type="text" class="entry-tag-input" id="entryTagInput" placeholder="#P9Y2LQ8R" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="তোমার প্লেয়ার ট্যাগ" />
+          <p class="entry-guide bn">ট্যাগ কোথায় পাবে : গেমে ঢুকে উপরে বামে নিজের নামে চাপ দাও — প্রোফাইলে নামের নিচেই ট্যাগটা থাকে। ট্যাগে চাপ দিলে কপি হয়ে যায়, এখানে পেস্ট করলেই হবে।</p>
+          <p class="pop-status bn" id="entryError" role="alert" hidden></p>
+          <button type="button" class="btn gold" id="entryTagBtn"><span class="t">Open My Dashboard</span></button>
+        </section>
+        <section class="entry-card" aria-label="Login">
+          <h3 class="t">Login</h3>
+          <p class="entry-guide bn">Supercell ID দিয়ে লগইন এলে ট্যাগ ছাড়াই সরাসরি নিজের অ্যাকাউন্টে ঢোকা যাবে।</p>
+          <button type="button" class="btn entry-login" id="entryLoginBtn" disabled><span class="t">Login</span></button>
+          <p class="entry-guide bn">শীঘ্রই আসছে — আপাতত ট্যাগ দিয়েই ঢোকো।</p>
+        </section>
+      </div>
+      <button type="button" class="entry-demo bn" id="entryDemoBtn">ট্যাগ ছাড়া Demo দেখো — KING HAPPY CLAN-এর ড্যাশবোর্ড</button>
+      <button type="button" class="entry-close bn" id="entryCloseBtn" hidden>বন্ধ করো</button>
+    </div>
+  </div>
+</div>
+<script>
+/* ============================================================================
+   প্রথম-ভিজিট এন্ট্রি + ভিজিটর মোড (Step 1, 2026-12-12)
+   নিয়ম :
+   • সেভ করা ভিজিটর ট্যাগ (khcVisitorTagV1) থাকলে পেজ সরাসরি ওই প্লেয়ারের
+     নিজের ড্যাশবোর্ডে খোলে — হেডারে তার নাম/Town Hall/ট্যাগ (লাইভ
+     /api/player থেকে), Home/Build/Mine ওই অ্যাকাউন্টেরই (সক্রিয় অ্যাকাউন্ট
+     হিসেবে ওই ট্যাগটাই khcAcctV1-তে থাকে, তাই পেজের নিজের restore/API-লেভেল
+     পাইপলাইন ওই ট্যাগ দিয়েই চলে), Clan ট্যাবে তার নিজের ক্ল্যান।
+   • ট্যাগ না থাকলে, Demo বেছে নেওয়া না থাকলে (khcVisitorDemoV1), আর এই
+     ব্রাউজারে মালিকের কোনো সেভ (khcAcctV1 / Data Export স্লট) না থাকলে —
+     প্রথম-ভিজিট এন্ট্রি পপআপ (#entryPop) ড্যাশবোর্ড প্রিভিউয়ের উপর আসে।
+     Demo বেছে নিলে ড্যাশবোর্ড হুবহু আগের মতোই (KING HAPPY CLAN) চলে।
+   • Login বাটনটা প্লেসহোল্ডার (disabled) — auth পরের ধাপে।
+   • ভিজিটর/Demo মোডে মেনুতে "আমার ট্যাগ" আইটেম থাকে : ওখান থেকে এন্ট্রি
+     পপআপ আবার খুলে ট্যাগ বদলানো যায়, বা ট্যাগ সরিয়ে Demo-তে ফেরা যায়
+     (আগের সক্রিয় অ্যাকাউন্ট khcPrevAcctV1 থেকে হুবহু ফিরে আসে)।
+   • ভুল ট্যাগে প্লেয়ার পাওয়া না গেলে এন্ট্রিতেই পরিষ্কার এরর থাকে —
+     ড্যাশবোর্ডে ঢোকা হয় না, কিছু সেভও হয় না।
+   • অন্য ক্ল্যানের ভিজিটরের ক্ষেত্রে /api/coc-র KING HAPPY CLAN ডেটা যাতে
+     Clan ট্যাবে না বসে, তার গার্ডটা পেজের শুরুর আলাদা স্ক্রিপ্টে (ওটা মূল
+     স্ক্রিপ্টের আগেই চলতে হয় বলে সেখানে)।
+   ============================================================================ */
+(function(){
+  "use strict";
+  var PROXY_BASE = "https://coc-api-proxy.vercel.app";
+  var KHC_CLAN_TAG = "#GURQ9QGV";
+  var K_TAG = "khcVisitorTagV1", K_CLAN = "khcVisitorClanV1", K_DEMO = "khcVisitorDemoV1", K_PREV = "khcPrevAcctV1", K_ACCT = "khcAcctV1";
+  var TH_DIMS = { 1:[793,692], 2:[792,725], 3:[792,784], 4:[792,851], 5:[801,851], 6:[801,862], 7:[801,883], 8:[801,923], 9:[820,918], 10:[952,976], 11:[977,1058], 12:[286,321], 13:[400,430], 14:[379,407], 15:[390,450], 16:[358,418], 17:[447,505], 18:[531,534], 19:[243,256] };
+  function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+  function lsDel(k){ try { localStorage.removeItem(k); } catch(e){} }
+  function el(id){ return document.getElementById(id); }
+  function setText(id, txt){ var e = el(id); if(e) e.textContent = txt; }
+
+  var vTag = lsGet(K_TAG);
+  var demoChosen = lsGet(K_DEMO) === "1";
+  var visitorMode = !!vTag;
+  var hasOwnerState = !!(lsGet(K_ACCT) || lsGet("khcDataExportV3") || lsGet("khcDataExportV2"));
+
+  /* ---------- প্লেয়ার আনা (প্রক্সির /api/player — যেকোনো আসল ট্যাগে কাজ করে) ---------- */
+  function fetchPlayer(tag){
+    return new Promise(function(resolve){
+      if(typeof fetch !== "function"){ resolve({ err: "net" }); return; }
+      var opts = { method: "GET", cache: "no-store" };
+      var ctrl = null, timer = null;
+      if(typeof AbortController !== "undefined"){
+        ctrl = new AbortController();
+        opts.signal = ctrl.signal;
+        timer = setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, 12000);
+      }
+      fetch(PROXY_BASE + "/api/player?tag=" + encodeURIComponent(tag), opts).then(function(res){
+        if(timer) clearTimeout(timer);
+        if(!res || !res.ok) return null;
+        return res.json();
+      }).then(function(data){
+        if(data && data.ok === true && data.player && data.player.tag) resolve({ player: data.player });
+        else resolve({ err: "notfound" });
+      }).catch(function(){
+        if(timer) clearTimeout(timer);
+        resolve({ err: "net" });
+      });
+    });
+  }
+  function normTag(raw){
+    var t = String(raw || "").trim().toUpperCase().replace(/[\s\-]/g, "").replace(/O/g, "0");
+    if(t && t.charAt(0) !== "#") t = "#" + t;
+    return t;
+  }
+  function validTag(t){ return /^#[0289PYLQGRJCUV]{3,14}$/.test(t); }
+
+  /* ---------- এন্ট্রি পপআপ ---------- */
+  var entryPop = el("entryPop"), entryInput = el("entryTagInput"), entryBtn = el("entryTagBtn"),
+      entryErr = el("entryError"), entryDemoBtn = el("entryDemoBtn"), entryCloseBtn = el("entryCloseBtn");
+  var entryClosable = false, entryBusy = false, prevOverflow = null;
+  function lockScroll(){
+    if(prevOverflow !== null) return;
+    prevOverflow = document.documentElement.style.overflow || "";
+    document.documentElement.style.overflow = "hidden";
+  }
+  function unlockScroll(){
+    if(prevOverflow === null) return;
+    document.documentElement.style.overflow = prevOverflow;
+    prevOverflow = null;
+  }
+  function showEntryErr(msg){
+    if(!entryErr) return;
+    entryErr.textContent = msg;
+    entryErr.className = "pop-status bn err";
+    entryErr.hidden = false;
+  }
+  function hideEntryErr(){ if(entryErr){ entryErr.hidden = true; entryErr.textContent = ""; } }
+  function openEntry(fromMenu){
+    if(!entryPop) return;
+    entryClosable = !!fromMenu;
+    if(entryCloseBtn) entryCloseBtn.hidden = !entryClosable;
+    if(entryDemoBtn){
+      if(visitorMode){ entryDemoBtn.hidden = false; entryDemoBtn.textContent = "ট্যাগ সরিয়ে Demo-তে ফেরো"; }
+      else if(demoChosen){ entryDemoBtn.hidden = true; }
+      else { entryDemoBtn.hidden = false; entryDemoBtn.textContent = "ট্যাগ ছাড়া Demo দেখো — KING HAPPY CLAN-এর ড্যাশবোর্ড"; }
+    }
+    if(entryInput) entryInput.value = visitorMode ? (vTag || "") : "";
+    hideEntryErr();
+    entryPop.hidden = false;
+    lockScroll();
+    if(fromMenu && entryInput){ try { entryInput.focus(); } catch(e){} }
+  }
+  function closeEntry(){
+    if(!entryPop) return;
+    entryPop.hidden = true;
+    unlockScroll();
+  }
+  function setEntryBusy(b){
+    entryBusy = b;
+    if(entryBtn){
+      entryBtn.disabled = b;
+      entryBtn.innerHTML = b ? '<span class="t">Loading…</span>' : '<span class="t">Open My Dashboard</span>';
+    }
+  }
+  function activateWithPlayer(p){
+    var tag = String(p.tag || "").toUpperCase();
+    if(!tag) return;
+    if(lsGet(K_PREV) === null){
+      var prev = lsGet(K_ACCT);
+      lsSet(K_PREV, prev ? prev : "__none__");
+    }
+    lsSet(K_TAG, tag);
+    lsSet(K_CLAN, (p.clan && p.clan.tag) ? String(p.clan.tag).toUpperCase() : "__none__");
+    lsDel(K_DEMO);
+    lsSet(K_ACCT, tag);
+    location.reload();
+  }
+  function submitEntryTag(){
+    if(entryBusy) return;
+    var t = normTag(entryInput ? entryInput.value : "");
+    if(!validTag(t)){
+      showEntryErr("ট্যাগটা ঠিকমতো লেখো — গেমের প্রোফাইলে নামের নিচের লেখাটা, যেমন #P9Y2LQ8R।");
+      return;
+    }
+    hideEntryErr();
+    setEntryBusy(true);
+    fetchPlayer(t).then(function(r){
+      setEntryBusy(false);
+      if(r.player){ activateWithPlayer(r.player); return; }
+      if(r.err === "net") showEntryErr("ইন্টারনেটে সমস্যা হচ্ছে — সংযোগ দেখে আবার চেষ্টা করো।");
+      else showEntryErr("এই ট্যাগে কোনো প্লেয়ার পাওয়া যায়নি — ট্যাগটা মিলিয়ে আবার চেষ্টা করো।");
+    });
+  }
+  function chooseDemo(){
+    if(visitorMode){
+      /* ট্যাগ সরিয়ে Demo-তে ফেরা : আগের সক্রিয় অ্যাকাউন্টটা হুবহু ফিরিয়ে reload */
+      lsDel(K_TAG);
+      lsDel(K_CLAN);
+      lsSet(K_DEMO, "1");
+      var prev = lsGet(K_PREV);
+      if(prev && prev !== "__none__") lsSet(K_ACCT, prev);
+      else if(prev === "__none__") lsDel(K_ACCT);
+      lsDel(K_PREV);
+      location.reload();
+      return;
+    }
+    lsSet(K_DEMO, "1");
+    demoChosen = true;
+    closeEntry();
+    setupTagMenuItem();
+  }
+  if(entryBtn) entryBtn.addEventListener("click", submitEntryTag);
+  if(entryInput){
+    entryInput.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); submitEntryTag(); } });
+    entryInput.addEventListener("input", hideEntryErr);
+  }
+  if(entryDemoBtn) entryDemoBtn.addEventListener("click", chooseDemo);
+  if(entryCloseBtn) entryCloseBtn.addEventListener("click", closeEntry);
+  if(entryPop){
+    entryPop.addEventListener("click", function(e){ if(e.target === entryPop && entryClosable) closeEntry(); });
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !entryPop.hidden && entryClosable) closeEntry(); });
+  }
+
+  /* ---------- মেনুর "আমার ট্যাগ" আইটেম (শুধু ভিজিটর/Demo মোডে) ---------- */
+  function setupTagMenuItem(){
+    var mi = el("miTag");
+    if(!mi) return;
+    if(!(visitorMode || demoChosen)){ mi.hidden = true; return; }
+    mi.hidden = false;
+    setText("miTagCur", visitorMode ? (vTag || "") : "");
+    if(!mi.__khcBound){
+      mi.__khcBound = true;
+      mi.addEventListener("click", function(){
+        /* মেনুটা তার নিজের হ্যান্ডলার দিয়েই বন্ধ হয় (পেজ-লক ঠিকমতো ছাড়ে), তারপর এন্ট্রি খোলে */
+        var mb = el("menuBtn");
+        var drop = el("menuDrop");
+        if(mb && drop && !drop.hidden) mb.click();
+        openEntry(true);
+      });
+    }
+  }
+
+  /* ---------- ভিজিটর মোড : হেডার + নিজের ক্ল্যান ---------- */
+  function paintVisitorHeader(p){
+    if(p.name){
+      setText("playerName", p.name);
+      setText("aboutPlayer", p.name);
+      setText("miSwitchAcct", p.name);
+    }
+    if(p.tag) setText("playerTag", String(p.tag).toUpperCase());
+    var th = (typeof p.townHallLevel === "number" && p.townHallLevel > 0) ? p.townHallLevel : null;
+    if(th){
+      setText("playerTh", "Town Hall " + th);
+      setText("aboutTh", "TH " + th);
+      var img = el("thImg");
+      if(img && TH_DIMS[th]){
+        img.src = "assets/town-hall-" + th + ".webp";
+        img.alt = "Town Hall " + th;
+        img.setAttribute("width", TH_DIMS[th][0]);
+        img.setAttribute("height", TH_DIMS[th][1]);
+      }
+    }
+  }
+  function paintVisitorClan(p){
+    var card = el("visitorClanCard"), swipe = el("warSwipe");
+    var clan = (p && p.clan && p.clan.tag) ? p.clan : null;
+    var clanTag = clan ? String(clan.tag).toUpperCase() : "";
+    if(clanTag === KHC_CLAN_TAG) return; /* নিজের ক্ল্যানই KING HAPPY CLAN — Clan ট্যাব লাইভ ডেটাতেই চলে, কিছু বদলায় না */
+    if(swipe) swipe.style.display = "none";
+    if(!card) return;
+    if(clan){
+      setText("visitorClanName", clan.name || "");
+      setText("visitorClanTag", clanTag);
+      setText("visitorClanMeta", (typeof clan.level === "number" && clan.level > 0) ? ("Clan Level " + clan.level) : "");
+    } else {
+      setText("visitorClanName", "No Clan");
+      setText("visitorClanTag", "");
+      setText("visitorClanMeta", "এই প্লেয়ার এখন কোনো ক্ল্যানে নেই");
+    }
+    card.hidden = false;
+  }
+  function initVisitor(){
+    setupTagMenuItem();
+    fetchPlayer(vTag).then(function(r){
+      if(!r.player){
+        /* লাইভ তথ্য এল না (অফলাইন) : সেভ করা ক্ল্যান KING HAPPY CLAN না হলেই War কার্ড আড়াল থাকে — হেডার পরের লোডে ঠিক হবে */
+        var savedClan = lsGet(K_CLAN);
+        if(savedClan !== KHC_CLAN_TAG){ var swipe = el("warSwipe"); if(swipe) swipe.style.display = "none"; }
+        return;
+      }
+      var p = r.player;
+      if(p.clan && p.clan.tag) lsSet(K_CLAN, String(p.clan.tag).toUpperCase());
+      paintVisitorHeader(p);
+      paintVisitorClan(p);
+      /* হেডারে নিজের ট্যাগ বসার পরেই পেজের নিজের লাইভ পাইপলাইনগুলো আবার ডাকা হয় — প্লেয়ার লেভেল (Home/Build/Mine) এই ট্যাগ দিয়েই আসে; ক্ল্যান KING HAPPY CLAN হলে clan সিঙ্কও এই ট্যাগের context-এ আবার বসে */
+      if(typeof window.khcFetchPlayerLevels === "function"){ try { window.khcFetchPlayerLevels(); } catch(e){} }
+      if(p.clan && String(p.clan.tag).toUpperCase() === KHC_CLAN_TAG && typeof window.khcFetchLive === "function"){ try { window.khcFetchLive(); } catch(e){} }
+    });
+  }
+
+  /* ---------- বুট ---------- */
+  if(visitorMode) initVisitor();
+  else if(demoChosen) setupTagMenuItem();
+  else if(!hasOwnerState) openEntry(false);
 })();
 </script>
 </body>
