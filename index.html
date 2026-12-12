@@ -173,9 +173,8 @@ header .tag-row{display:flex;align-items:center;gap:4px;margin-top:3px}
 .menu-item:focus-visible{outline:none;background:rgba(255,255,255,.08)}
 .menu-item.on{background:linear-gradient(#ffe27a,#f5b52e 55%,#e79a1e);color:var(--gold-text)}
 .menu-item.on,.menu-item.on .t{text-shadow:none}
-/* ---------- মেনুর আইটেম press & drag করে উপর-নিচে সাজানো (ব্যবহারকারীর নির্দেশ, 2026-12-11 — সুইচ তালিকার কার্ডের মতোই) : touch drag-এর জন্য touch-action:none (ব্রাউজার gesture-টাকে প্যানেল-স্ক্রল হিসেবে নেয় না, pointermove একটানা আসে — প্যানেল স্ক্রলযোগ্য হলে টানার সময় কিনারায় পৌঁছালে JS নিজেই প্যানেলটা স্ক্রল করে); টানা আইটেমটা ভেসে ওঠে (হালকা উজ্জ্বল ব্যাকগ্রাউন্ড + গভীর ছায়া, আঙুলের সাথে সাথে নড়ে) ---------- */
-.menu-item{touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
-.menu-item.dragging{position:relative;z-index:6;background:rgba(255,255,255,.16);opacity:.98;box-shadow:0 14px 28px rgba(0,0,0,.55);cursor:grabbing}
+/* ---------- মেনুর আইটেম উপর-নিচে টেনে সাজানো বন্ধ (ব্যবহারকারীর নির্দেশ, 2026-12-12) : আইটেমে touch-action:pan-y, তাই আঙুলের উল্লম্ব টানে প্যানেলটাই স্ক্রল হয়, আইটেম টেনে সরানো যায় না ---------- */
+.menu-item{touch-action:pan-y;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .menu-sep{height:2px;background:rgba(255,255,255,.1);margin:4px 6px;border-radius:2px}
 /* ---------- Header menu : ভাষা অনুযায়ী লেবেল বদলায় — বাংলা লেবেল Hind Siliguri-তে, English লেবেল গেমের Clash ফন্টে (.t)। ভাষার আইটেমটার নিজের লেবেলও সক্রিয় ভাষাতেই থাকে (ব্যবহারকারীর নির্দেশ, 2026-12-11) : বাংলা সিলেক্ট থাকলে "ভাষা", English থাকলে "Language" — ভাষা বদলালেই data-lang বদলে লেবেলটা সাথে সাথে বদলে যায় ---------- */
 .menu-drop[data-lang="bn"] .lab-en{display:none}
@@ -1895,10 +1894,6 @@ button,a,select,input,textarea,label,[tabindex],[role="button"],[role="option"],
       <small class="sub"><span id="playerTh">Town Hall 8</span></small>
       <small class="tag-row"><span class="clan-tag" id="playerTag">#R9C982VRL</span><button type="button" class="copy-tag" id="copyTagBtn" aria-label="ট্যাগ কপি করো"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg></button><span class="demo-badge" id="demoBadge" hidden>Demo</span></small>
     </div>
-    <div class="profile-capsule" id="profileCapsule" aria-label="প্রোফাইল">
-      <span class="pc-avatar" id="pcAvatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
-      <span class="pc-name" id="pcName" hidden></span>
-    </div>
     <div class="menu-wrap">
       <button type="button" class="menu-btn" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="menuDrop" aria-label="মেনু খোলো">
         <span class="menu-lines" aria-hidden="true"><i></i><i></i></span>
@@ -3239,122 +3234,8 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
       if(e.key === "Escape" && !menuDrop.hidden) closeMenu(true);
     });
 
-    /* ---------- মেনুর আইটেম press & drag করে উপর-নিচে সাজানো (ব্যবহারকারীর নির্দেশ, 2026-12-11 — সুইচ তালিকার কার্ডের হুবহু একই নিয়ম) : আইটেম চেপে ধরে টানলে (pointermove 8px পেরোলেই drag শুরু) আইটেমটা আঙুল/কার্সরের সাথে ভেসে ওঠে; অন্য আইটেমের মাঝখান পেরোলেই DOM-এ জায়গা বদলে যায় (transform-এর ক্ষতিপূরণসহ, যাতে আইটেমটা আঙুলের নিচেই থাকে)। ছাড়লে নতুন order সেভ থাকে (khcMenuOrderV1 — আইটেমের id-র তালিকা) আর পেজ আবার খুললেও একই order দেখায় (applySavedMenuOrder পেজ লোডেই চলে; সেভে না থাকা নতুন আইটেম সাজানো তালিকার শেষে নিজের ক্রমে বসে)। শুধু ট্যাপে (8px-এর কম নড়াচড়া) drag শুরুই হয় না — সাধারণ click-এ আগের মতোই আইটেমের নিজের কাজ হয় (পপআপ খোলা, টগল, গেম খোলা); drag শেষে ব্রাউজারের পাঠানো click-টা capture-পর্যায়ে একবার আটকানো হয় (khcSuppressMenuClickAt — শুধু ছাড়ার 700ms-এর ভেতরের click-টাই, যাতে পরে কোনো আসল ট্যাপ ভুলে আটকে না যায়), তাই সাজাতে গিয়ে ভুলে পপআপ খোলে না, টগল বদলায় না, গেমও খোলে না, আর ওই click-এর UI সাউন্ডও বাজে না (এই হ্যান্ডলারটা সাউন্ডের স্ক্রিপ্টের আগেই রেজিস্টার হয়, stopImmediatePropagation দিয়ে ওটাকেও থামায়)। touch-এ কাজের জন্য আইটেমে touch-action:none (CSS-এ); প্যানেলটা স্ক্রলযোগ্য হলে (ছোট স্ক্রিন) টানতে টানতে প্যানেলের উপরের/নিচের কিনারায় পৌঁছালে প্যানেলটা নিজে স্ক্রল করে (transform-এর ক্ষতিপূরণসহ), তাই নিচের আইটেম পর্যন্ত টেনে নেওয়া যায়। কিবোর্ডেও সাজানো যায় : আইটেমে ফোকাস থাকলে Alt+ArrowUp / Alt+ArrowDown-এ এক ধাপ করে উপরে/নিচে সরে আর সেভ থাকে ---------- */
-    var menuInnerEl = menuDrop.querySelector(".menu-drop-inner");
-    var menuItems = menuInnerEl ? Array.prototype.slice.call(menuInnerEl.querySelectorAll(".menu-item")) : [];
-    var khcSuppressMenuClickAt = 0;
-    function saveMenuOrder(){
-      if(!menuInnerEl) return;
-      try {
-        var ids = Array.prototype.slice.call(menuInnerEl.querySelectorAll(".menu-item")).map(function(o){ return o.id; });
-        localStorage.setItem("khcMenuOrderV1", JSON.stringify(ids));
-      } catch(e){}
-    }
-    function applySavedMenuOrder(){
-      if(!menuInnerEl) return;
-      var saved = null;
-      try { saved = JSON.parse(localStorage.getItem("khcMenuOrderV1") || "null"); } catch(e){}
-      if(!saved || !saved.length) return;
-      var byId = {};
-      menuItems.forEach(function(o){ if(o.id) byId[o.id] = o; });
-      saved.forEach(function(id){
-        var el = byId[id];
-        if(el) menuInnerEl.appendChild(el);
-      });
-      menuItems.forEach(function(o){
-        if(saved.indexOf(o.id) === -1) menuInnerEl.appendChild(o);
-      });
-    }
-    applySavedMenuOrder();
-    document.addEventListener("click", function(e){
-      if(!khcSuppressMenuClickAt) return;
-      if(Date.now() - khcSuppressMenuClickAt > 700){ khcSuppressMenuClickAt = 0; return; }
-      if(e.target && e.target.closest && e.target.closest(".menu-item")){
-        khcSuppressMenuClickAt = 0;
-        e.preventDefault();
-        e.stopImmediatePropagation();
-      }
-    }, true);
-    menuItems.forEach(function(item){
-      var dragPid = null, dragStartY = 0, dragComp = 0, dragOn = false;
-      item.addEventListener("pointerdown", function(e){
-        if(e.button !== undefined && e.button > 0) return;
-        khcSuppressMenuClickAt = 0;
-        dragPid = e.pointerId; dragStartY = e.clientY; dragComp = 0; dragOn = false;
-      });
-      item.addEventListener("pointermove", function(e){
-        if(dragPid === null || e.pointerId !== dragPid || !menuInnerEl) return;
-        var dy = e.clientY - dragStartY;
-        if(!dragOn){
-          if(Math.abs(dy) < 8) return;
-          dragOn = true;
-          item.classList.add("dragging");
-          menuInnerEl.classList.add("drag-active");
-          try { item.setPointerCapture(dragPid); } catch(err){}
-        }
-        /* প্যানেল স্ক্রলযোগ্য হলে কিনারায় টানলে প্যানেলটা নিজে স্ক্রল করে — স্ক্রলের পরিমাণটা transform-এ ক্ষতিপূরণ দেওয়া হয়, যাতে আইটেমটা আঙুলের নিচেই থাকে */
-        var dropRect = menuDrop.getBoundingClientRect();
-        var edge = 44, scrollDelta = 0;
-        if(e.clientY < dropRect.top + edge) scrollDelta = -Math.min(14, Math.max(2, (dropRect.top + edge - e.clientY) / 3));
-        else if(e.clientY > dropRect.bottom - edge) scrollDelta = Math.min(14, Math.max(2, (e.clientY - (dropRect.bottom - edge)) / 3));
-        if(scrollDelta){
-          var scrollBefore = menuDrop.scrollTop;
-          menuDrop.scrollTop = scrollBefore + scrollDelta;
-          dragComp += (menuDrop.scrollTop - scrollBefore);
-        }
-        item.style.transform = "translateY(" + (dy + dragComp) + "px)";
-        var rect = item.getBoundingClientRect();
-        var center = rect.top + rect.height / 2;
-        var sibs = Array.prototype.slice.call(menuInnerEl.querySelectorAll(".menu-item"));
-        var myIdx = sibs.indexOf(item);
-        for(var i = 0; i < sibs.length; i++){
-          var s = sibs[i];
-          if(s === item) continue;
-          var sr = s.getBoundingClientRect();
-          var sCenter = sr.top + sr.height / 2;
-          var oldTop = item.offsetTop;
-          if(center < sCenter && myIdx > i){
-            menuInnerEl.insertBefore(item, s);
-            dragComp -= (item.offsetTop - oldTop);
-            item.style.transform = "translateY(" + (dy + dragComp) + "px)";
-            break;
-          }
-          if(center > sCenter && myIdx < i){
-            menuInnerEl.insertBefore(item, s.nextSibling);
-            dragComp -= (item.offsetTop - oldTop);
-            item.style.transform = "translateY(" + (dy + dragComp) + "px)";
-            break;
-          }
-        }
-      });
-      function dragEnd(e){
-        if(dragPid === null || e.pointerId !== dragPid) return;
-        if(dragOn){
-          dragOn = false;
-          item.classList.remove("dragging");
-          if(menuInnerEl) menuInnerEl.classList.remove("drag-active");
-          item.style.transform = "";
-          if(e.type === "pointerup") khcSuppressMenuClickAt = Date.now();
-          saveMenuOrder();
-        }
-        dragPid = null;
-      }
-      item.addEventListener("pointerup", dragEnd);
-      item.addEventListener("pointercancel", dragEnd);
-      item.addEventListener("keydown", function(e){
-        if(!e.altKey || (e.key !== "ArrowUp" && e.key !== "ArrowDown") || !menuInnerEl) return;
-        e.preventDefault();
-        var sibs = Array.prototype.slice.call(menuInnerEl.querySelectorAll(".menu-item"));
-        var idx = sibs.indexOf(item);
-        var target = (e.key === "ArrowUp") ? sibs[idx - 1] : sibs[idx + 1];
-        if(!target) return;
-        if(e.key === "ArrowUp") menuInnerEl.insertBefore(item, target);
-        else menuInnerEl.insertBefore(item, target.nextSibling);
-        saveMenuOrder();
-        item.focus();
-      });
-    });
-
+    /* ---------- মেনুর আইটেম উপর-নিচে টেনে সাজানো বন্ধ (ব্যবহারকারীর নির্দেশ, 2026-12-12) : আগে মেনুর প্রতিটা আইটেম press & drag করে (আর কিবোর্ডে Alt+Arrow দিয়ে) উপর-নিচে সাজানো যেত আর সেই order khcMenuOrderV1-তে সেভ থাকত — এখন সেই ব্যবস্থাটা পুরোপুরি অফ। আইটেমগুলো HTML-এর নির্দিষ্ট ক্রমেই থাকে, টেনে সরানো যায় না, সেভ করা পুরনো order-ও আর প্রয়োগ হয় না (নিচে পুরনো সেভটা মুছে দেওয়া হয়, যাতে ভবিষ্যতে ভুলে আবার না লাগে)। আইটেমে সাধারণ ট্যাপ/ক্লিকে আগের নিজের কাজই হয় (পপআপ খোলা, টগল, গেম খোলা) আর প্যানেলটা আগের মতোই স্ক্রল হয় (CSS-এ .menu-item-এর touch-action এখন pan-y) ---------- */
+    try { localStorage.removeItem("khcMenuOrderV1"); } catch(e){}
     /* সুইচ অ্যাকাউন্ট → মেনুর নিজের আলাদা অ্যাকাউন্ট সুইচার পপআপ খোলে (Mine থেকে আনা নয়, Mine ট্যাব আগের মতোই থাকে): ব্যবহারকারীর চারটা টাউন হল / অ্যাকাউন্টের তালিকা (নাম + প্লেয়ার ট্যাগ), বর্তমান সক্রিয়টা সোনালি হাইলাইট + টিক চিহ্নে দেখায়। যেকোনো একটায় চাপ দিলে হাইলাইটটা ওইটায় সরে যায়, পপআপ বন্ধ হয়, আর হেডারের প্লেয়ারের নামটা (আর About পপআপের Player নামটা) ওই অ্যাকাউন্টের নামে বদলে যায়, যাতে কোন অ্যাকাউন্টটা সক্রিয় সেটা পুরো ড্যাশবোর্ডে দেখা যায় */
     var acctPop = document.getElementById("acctPop");
     var acctOpts = acctPop ? Array.prototype.slice.call(acctPop.querySelectorAll(".acct-opt")) : [];
@@ -14744,7 +14625,7 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
 .entry-close{display:block;margin:2px auto 0;background:none;border:0;color:#fff;font-family:"Hind Siliguri",sans-serif;font-weight:700;font-size:14px;line-height:1.4;padding:8px 14px;cursor:pointer;opacity:.85}
 .entry-close[hidden]{display:none}
 .entry-demo[hidden]{display:none}
-/* ---------- ইমেইল লগইন (Work 1, 2026-12-12) : লগইন পপআপ, হেডারের প্রোফাইল ক্যাপসুল আর মেনুর প্রোফাইল সারি — সাজ সবই বিদ্যমান ডিজাইনের (এন্ট্রি কার্ডের ইনপুট/বাটন, পুরনো মেনু-ক্যাপসুলের গাঢ় গ্রেডিয়েন্ট) ---------- */
+/* ---------- ইমেইল লগইন (Work 1, 2026-12-12) : লগইন পপআপ আর মেনুর প্রোফাইল সারি (হেডারের বাইরের প্রোফাইল ক্যাপসুলটা ব্যবহারকারীর নির্দেশে 2026-12-12 সরিয়ে দেওয়া হয়েছে — প্রোফাইল এখন শুধু মেনুর ভেতরেই) — সাজ সবই বিদ্যমান ডিজাইনের (এন্ট্রি কার্ডের ইনপুট/বাটন, পুরনো মেনু-ক্যাপসুলের গাঢ় গ্রেডিয়েন্ট) ---------- */
 #loginPop .type-pop{max-width:520px}
 .login-form{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .login-lab{font-size:13.5px;font-weight:700;color:var(--gold-pale);line-height:1.3}
@@ -14754,15 +14635,6 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
 .mi-profile-main{display:flex;flex-direction:column;gap:1px;min-width:0}
 .mi-profile-sub{font-size:12px;font-weight:600;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px}
 .mi-profile-sub[hidden]{display:none}
-.profile-capsule{flex:none;display:flex;align-items:center;gap:7px;max-width:148px;padding:5px 11px 5px 5px;border-radius:999px;background:linear-gradient(180deg,#6b4325 0%,#5c361e 42%,#52301b 100%);box-shadow:inset 0 3px 0 rgba(0,0,0,.38), inset 0 -2px 0 rgba(255,235,200,.15), inset 3px 0 0 rgba(0,0,0,.2), inset -3px 0 0 rgba(0,0,0,.2)}
-.profile-capsule.no-name{padding:5px}
-.pc-avatar{width:30px;height:30px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:rgba(0,0,0,.32);color:#ffe9a0;font-family:"Hind Siliguri",sans-serif;font-weight:700;font-size:13px;line-height:1}
-.pc-avatar img{width:100%;height:100%;display:block;object-fit:cover}
-.pc-avatar svg{width:18px;height:18px;display:block}
-.pc-name{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:"Hind Siliguri",sans-serif;font-weight:700;font-size:12.5px;line-height:1.25;color:#fff}
-.pc-name[hidden]{display:none}
-@media(max-width:560px){.profile-capsule{max-width:108px;padding:4px 9px 4px 4px}.pc-avatar{width:27px;height:27px}.pc-name{font-size:11.5px}}
-@media(max-width:400px){.pc-name{display:none}.profile-capsule{padding:4px}}
 </style>
 <!-- ============ প্রথম-ভিজিট এন্ট্রি (Step 1, 2026-12-12) : সেভ করা প্লেয়ার ট্যাগ না থাকলে ড্যাশবোর্ড প্রিভিউয়ের উপর এই পপআপ আসে — বামে Player Tag (নিজের ট্যাগ দিলে নিজের ভিলেজ/ক্ল্যানের ড্যাশবোর্ড), ডানে Login (ইমেইল + পাসওয়ার্ড — আলাদা লগইন পপআপ #loginPop খোলে, auth ব্যাকএন্ড প্রক্সির /api/auth), নিচে Demo (ট্যাগ ছাড়া KING HAPPY CLAN-এর ড্যাশবোর্ড হুবহু আগের মতো)। মেনুর "আমার ট্যাগ" আইটেম থেকেও এই একই পপআপ খোলে (তখন বন্ধ করার বাটনসহ) — ট্যাগ বদলানো/সরানো ওখান থেকেই। চালনার JS একদম নিচের আলাদা স্ক্রিপ্টে ============ -->
 <div class="type-pop-overlay" id="entryPop" hidden>
@@ -15132,16 +15004,7 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
     return true;
   }
 
-  /* ---------- ক্যাপসুল + মেনুর প্রোফাইল সারি ---------- */
-  var GENERIC_AVATAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
-  function initialsOf(p){
-    var s = String((p && (p.name || p.email)) || "").replace(/[^A-Za-z0-9 ]/g, " ").trim();
-    if(!s) return "?";
-    var parts = s.split(/\s+/);
-    var out = parts[0].charAt(0);
-    if(parts.length > 1) out += parts[1].charAt(0);
-    return out.toUpperCase();
-  }
+  /* ---------- মেনুর প্রোফাইল সারি (হেডারের বাইরের প্রোফাইল ক্যাপসুলটা ব্যবহারকারীর নির্দেশে 2026-12-12 সরিয়ে দেওয়া হয়েছে — প্রোফাইল/Login/Logout এখন শুধু মেনুর ভেতরের এই সারিতেই) ---------- */
   function paintAuthUI(){
     var logged = !!authToken;
     setText("miProfileState", logged ? "Logout" : "Login");
@@ -15153,28 +15016,6 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
         sub.textContent = line;
         sub.hidden = !line;
       } else sub.hidden = true;
-    }
-    var nm = (logged && authProfile) ? (authProfile.name || authProfile.email || "") : "";
-    var pcName = el("pcName");
-    if(pcName){ pcName.textContent = nm; pcName.hidden = !nm; }
-    var capsule = el("profileCapsule");
-    if(capsule) capsule.classList.toggle("no-name", !nm);
-    var av = el("pcAvatar");
-    if(av){
-      av.innerHTML = "";
-      var thImg = el("thImg");
-      var src = thImg ? thImg.getAttribute("src") : "";
-      if(logged && src){
-        var im = document.createElement("img");
-        im.alt = "";
-        im.addEventListener("error", function(){ av.innerHTML = ""; av.textContent = initialsOf(authProfile); });
-        im.src = src;
-        av.appendChild(im);
-      } else if(logged && authProfile){
-        av.textContent = initialsOf(authProfile);
-      } else {
-        av.innerHTML = GENERIC_AVATAR;
-      }
     }
   }
 
@@ -15577,7 +15418,6 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
     { pop:"export", target:function(){ return q("#exportPop .pop-text"); }, text:"কপি করে ফিরে এলেই হবে — লেখাটা নিজে থেকেই বসে যাবে, আলাদা করে পেস্ট করতে হয় না।" },
     { pop:"export", target:statusTarget, text:"Import-এর পর কী কী পাওয়া গেল, কিছু বাদ পড়ল কিনা — এই লাইনে দেখে নাও।" },
     { pop:"export", target:function(){ return el("exportApply"); }, text:"এই বাটনেই শেষ ধাপ — চাপ দিলেই তোমার লেভেল আর টাইমার সেভ হয়ে যাবে।" },
-    { tab:"home", target:function(){ return el("profileCapsule"); }, text:"লগইন থাকলে এখানে তোমার ছবি আর নাম থাকে — প্রোফাইল চেনা যায় এখান থেকেই।" },
     { menu:true, target:function(){ return el("miProfile"); }, text:"মেনুর Profile থেকেই Login আর Logout — লগইন থাকলে এখানে তোমার ইমেইল আর ট্যাগ দেখায়।" },
     { menu:true, target:function(){ return el("miGuide"); }, text:"আটকে গেলে Guide & FAQ এখানে — আর এই ট্যুরটাও এখান থেকে আবার চালানো যায়।" },
     { noTarget:true, text:"ট্যুর শেষ! এখন নিজে ঘুরে দেখো। দরকার হলে মেনুর Guide থেকে ট্যুরটা আবার শুরু করতে পারো।" }
