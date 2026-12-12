@@ -1,0 +1,21 @@
+name: Unpack assets
+on:
+  push:
+    paths:
+      - assets.zip
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip assets and commit
+        run: |
+          unzip -o assets.zip
+          rm assets.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Unpack dashboard assets" || echo "nothing to commit"
+          git push
