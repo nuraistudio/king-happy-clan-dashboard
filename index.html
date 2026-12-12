@@ -8,18 +8,21 @@
 <title>King Happy Clan – Home</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=block">
 <link rel="preload" href="assets/bac8761c3781.bin" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/49924e7f42be.bin" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/hindsiliguri/v14/ijwOs5juQtsyLLR5jN4cxBEoRCf_0vQVKwOs1tqhwg.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* ---------- Clash ফন্ট (ড্যাশবোর্ডের ডিফল্ট ফন্ট) : আসল ফন্টটা CFF/OpenType (OTTO) আউটলাইনের — WebKit (Mac Safari) CFF-আউটলাইনের WOFF2 কঠোরভাবে যাচাই করে বাতিল করে দিত, তাই ফোনে (Chromium) চললেও Mac-এ fallback ফন্ট দেখাত, ?v=3-এর cache-bust-এও সারেনি। এবার ফন্ট দুটোকে হুবহু একই আউটলাইন/মাপ/cmap রেখে TrueType (glyf) আউটলাইনে রূপান্তর করা হয়েছে — glyf WOFF2/TTF সব ব্রাউজার ও WebKit নির্দ্বিধায় নেয় (যাচাই : glyph order, cmap, advance হুবহু এক; রেন্ডার তুলনায় পার্থক্য শুধু কিনারার anti-aliasing-এ)। প্রধান ফাইল হালকা WOFF2 (TrueType flavor), ফলব্যাক আসল TTF (format "truetype")। ?v=4 — পুরনো CFF ফাইলের cache (ব্রাউজার/সার্ভার) পুরোপুরি বাতিল করতে ---------- */
-@font-face{font-family:"Clash";src:url("assets/bac8761c3781.bin") format("woff2"),url("assets/91665bb6d1e0.bin") format("truetype");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Clash";src:url("assets/49924e7f42be.bin") format("woff2"),url("assets/e2a97b29de05.bin") format("truetype");font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:"Clash Bold";src:url("assets/49924e7f42be.bin") format("woff2"),url("assets/e2a97b29de05.bin") format("truetype");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Clash";src:url("assets/bac8761c3781.bin") format("woff2"),url("assets/91665bb6d1e0.bin") format("truetype");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"Clash";src:url("assets/49924e7f42be.bin") format("woff2"),url("assets/e2a97b29de05.bin") format("truetype");font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:"Clash Bold";src:url("assets/49924e7f42be.bin") format("woff2"),url("assets/e2a97b29de05.bin") format("truetype");font-weight:400 900;font-style:normal;font-display:block}
 /* ---------- স্থায়ী নিয়ম : পুরো ড্যাশবোর্ডের সব বাংলা লেখা সবসময় Bold (Hind Siliguri-র Bold weight) — কার্ড, লাইন, মেনু আইটেমসহ যেখানেই বাংলা আছে। কৌশলটা unicode-range-এর : এই @font-face-টা শুধু বাংলা অক্ষরের range-এর জন্য Hind Siliguri-র Bold (700) ফাইলটাকে সব weight-এর (400–900) মুখ হিসেবে ঘোষণা করে, তাই যে এলিমেন্টের যেই weight-ই থাকুক, বাংলা glyph সবসময় Bold ফাইলেই রেন্ডার হয়; Latin অক্ষর আর সংখ্যা এই range-এর বাইরে, তাই সেগুলোর ফন্ট/ওজন আগের নিয়মেই হুবহু থাকে (Clash-এর নিজের নিয়মে)। ফাইলটা লোড না হলে আগের সাধারণ Hind Siliguri-ই ফলব্যাক ---------- */
-@font-face{font-family:"Hind Siliguri";src:url("https://fonts.gstatic.com/s/hindsiliguri/v14/ijwOs5juQtsyLLR5jN4cxBEoRCf_0vQVKwOs1tqhwg.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1,U+11DF0-11DF1}
+@font-face{font-family:"Hind Siliguri";src:url("https://fonts.gstatic.com/s/hindsiliguri/v14/ijwOs5juQtsyLLR5jN4cxBEoRCf_0vQVKwOs1tqhwg.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:block;unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1,U+11DF0-11DF1}
 /* ---------- ব্যতিক্রম : Season কার্ডের দুই "বাকি" নোট লাইনের বাংলা হবে Medium (Bold নয়, Regular-ও নয়) — তাই Medium (500) ফাইলটা আলাদা পরিবার-নামে ("Hind Siliguri Med") ঘোষণা করা, যাতে উপরের সবসময়-Bold নিয়মটা এই লাইন দুটোতে না লাগে ---------- */
-@font-face{font-family:"Hind Siliguri Med";src:url("https://fonts.gstatic.com/s/hindsiliguri/v14/ijwOs5juQtsyLLR5jN4cxBEoRG_50vQVKwOs1tqhwg.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1,U+11DF0-11DF1}
+@font-face{font-family:"Hind Siliguri Med";src:url("https://fonts.gstatic.com/s/hindsiliguri/v14/ijwOs5juQtsyLLR5jN4cxBEoRG_50vQVKwOs1tqhwg.woff2") format("woff2");font-weight:500;font-style:normal;font-display:block;unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1,U+11DF0-11DF1}
+/* ---------- FOUT সমাধান (ব্যবহারকারীর অভিযোগ, 2026-12-12) : আগে font-display:swap থাকায় পেজ খুললেই প্রথমে ব্রাউজারের ডিফল্ট ফন্টে লেখা দেখাত, তারপর Clash/Hind Siliguri লোড হলেই লেখা হঠাৎ বদলে যেত। এখন (১) সব @font-face-এ font-display:block — ফন্ট না আসা পর্যন্ত সেই লেখা অদৃশ্য থাকে, ডিফল্ট ফন্টে কখনোই দেখায় না; (২) head-এর শেষের ছোট স্ক্রিপ্টটা আসল ফন্টগুলো লোড হওয়া পর্যন্ত পুরো অ্যাপটা (শুধু .app — পেছনের কাঠের ব্যাকগ্রাউন্ডটা দেখা যায়) লুকিয়ে রাখে, সর্বোচ্চ ১.২ সেকেন্ড, তার বেশি কখনোই আটকায় না; preload থাকায় ফন্ট সাধারণত প্রায় সাথে সাথেই এসে অ্যাপ দেখা দেয় ---------- */
+html.fonts-wait .app{visibility:hidden}
 :root{
   --wood:#8a5632; --wood-dark:#5e3820; --wood-deep:#3a2414;
   --card:#2b2318; --card-2:#1f1910; --card-top:#332a1d; --card-bot:#251d13;
@@ -1820,6 +1823,29 @@ button,a,select,input,textarea,label,[tabindex],[role="button"],[role="option"],
 *:focus,*:focus-visible,button:focus,button:focus-visible,a:focus,a:focus-visible,select:focus,select:focus-visible,input:focus,input:focus-visible,textarea:focus,textarea:focus-visible,[tabindex]:focus,[tabindex]:focus-visible,[role="button"]:focus,[role="option"]:focus,[role="menuitem"]:focus{outline:none!important;outline-width:0!important;outline-style:none!important;outline-color:transparent!important;outline-offset:0!important}
 .hv-card:focus,.hv-card:focus-visible,.sg-opt:focus,.sg-opt:focus-visible,.type-opt:focus,.type-opt:focus-visible,.lang-opt:focus,.lang-opt:focus-visible,.mx-opt:focus,.mx-opt:focus-visible,.menu-item:focus,.menu-item:focus-visible,.sg-tab:focus,.sg-tab:focus-visible,.type-btn:focus,.type-btn:focus-visible,.mx-btn:focus,.mx-btn:focus-visible,.hv-btn:focus,.hv-btn:focus-visible{outline:none!important}
 </style>
+<script>
+/* FOUT গেট (2026-12-12) : আসল ফন্টগুলো (Clash, Clash Bold, Hind Siliguri, Hind Siliguri Med, Inter) লোড না হওয়া পর্যন্ত অ্যাপ লুকানো থাকে, তাই লোডিংয়ের সময় ডিফল্ট ফন্টের লেখা আর এক মুহূর্তের জন্যও দেখা যায় না। ফন্ট এলেই সাথে সাথে অ্যাপ দেখায়; সর্বোচ্চ অপেক্ষা ১.২ সেকেন্ড — ধীর নেটে ফন্ট দেরি হলেও পেজ তার বেশি আটকে থাকে না। JS বন্ধ থাকলে এই ক্লাসটাই যোগ হয় না, পেজ আগের মতোই খোলে */
+(function(){
+  var root=document.documentElement;
+  root.classList.add("fonts-wait");
+  var shown=false;
+  function show(){ if(shown)return; shown=true; root.classList.remove("fonts-wait"); }
+  var timer=setTimeout(show,1200);
+  function done(){ clearTimeout(timer); show(); }
+  try{
+    if(document.fonts&&document.fonts.load){
+      Promise.all([
+        document.fonts.load('16px "Clash"'),
+        document.fonts.load('700 16px "Clash"'),
+        document.fonts.load('16px "Clash Bold"'),
+        document.fonts.load('700 16px "Hind Siliguri"',"বাংলা"),
+        document.fonts.load('500 16px "Hind Siliguri Med"',"বাংলা"),
+        document.fonts.load('16px "Inter"')
+      ]).then(done,done);
+    }else{ done(); }
+  }catch(e){ done(); }
+})();
+</script>
 </head>
 <body>
 <div class="app">
@@ -6345,11 +6371,60 @@ var COC_PROXY_URL = "https://coc-api-proxy.vercel.app/api/coc";
       "X-Bow": ["x-bow", [1,2,3,4,5,6,7,8,9,10,11,12,13,14]],
       "Yeti": ["yeti", [1,2,3,4,5,6,7,8]]
     };
+    /* ---------- লাইভ-যাচাই ফিক্স (2026-12-12) : khcLevelImgFor আর assets/lvl/<নাম>-<লেভেল>.webp পথ বানায় না — ওই lvl/ ফোল্ডারটা Space-এ থাকলেও exported/live বিল্ডে থাকে না, তাই লাইভে Build ট্যাবের রেল, Mine সারি/পপআপ, বোর্ডের চিপসহ লেভেল-ছবি বসানো সব জায়গায় ভাঙা (?) আইকন দেখাত। এখন প্রতিটা আইটেমের ছবি LEVEL_BASE_IMG থেকে আসে — আইটেমের নিজের যাচাই-করা top-level assets/ বেস আইকনটাই (সবগুলো পথ এই বিল্ডে ফাইল আছে কিনা দেখে বসানো); Town Hall-এর বেলায় top-level-এই লেভেল-ভিত্তিক ফাইল আছে (assets/town-hall-<লেভেল>.webp, 1–19 সবই আছে) বলে সেটাই লেভেল অনুযায়ী আসে। LEVEL_IMG-র লেভেল-তালিকাটা এখন শুধু "এই লেভেলটা আইটেমের জানা লেভেল কিনা" যাচাইয়ে থাকে — কোনো আইকনের src-ই আর lvl/ ফোল্ডারের দিকে যায় না, তাই Space আর live/exported বিল্ডে সব আইকন হুবহু একই আর সবসময় লোড হয় ---------- */
+    var LEVEL_BASE_IMG = {
+      "Air Bomb": "assets/8f618dd73686.webp", "Air Defense": "assets/af8c74223548.png", "Air Sweeper": "assets/98af98c7fcb4.webp",
+      "Apprentice Warden": "assets/393b435e5506.webp", "Archer": "assets/d914e54523bf.webp", "Archer Tower": "assets/9c2a6c7ad6c2.webp",
+      "Archer Tower · Builder Base": "assets/904128008bf7.webp", "Army Camp": "assets/dbf3eb132bcb.webp", "Army Camp · Builder Base": "assets/ef0b2c33322c.webp",
+      "B.O.B Control": "assets/378308626ebd.webp", "B.O.B's Hut": "assets/d907ec85e6dc.webp", "Baby Dragon": "assets/97284b8709af.webp",
+      "Baby Dragon · Builder Base": "assets/97284b8709af.webp", "Balloon": "assets/72529fafd699.webp", "Barbarian": "assets/1dfa153d8ffc.webp",
+      "Barracks": "assets/c6b9e28ae635.webp", "Battle Blimp": "assets/a5584e758dfe.webp", "Battle Drill": "assets/c1d974b4e9f3.webp",
+      "Battle Machine": "assets/cf6f63ce4e34.webp", "Beta Minion": "assets/118311477a64.webp", "Blacksmith": "assets/d718e206e6fd.webp",
+      "Blast Bow": "assets/9356b568b125.png", "Bomb": "assets/b91fb1d69b71.webp", "Bomb Tower": "assets/6baeeabcf4d7.webp",
+      "Bomber": "assets/21f377cb263c.webp", "Bowler": "assets/c497d3d71afe.webp", "Boxer Giant": "assets/a0713bcf5eed.webp",
+      "Builder Barracks": "assets/768f23e8823f.webp", "Builder Hall": "assets/d6421cdc44e7.png", "Builder's Hut": "assets/b003d18ad3a5.webp",
+      "Cannon": "assets/2ef2294da676.webp", "Cannon Cart": "assets/6e3d5c8661c8.webp", "Cannon · Builder Base": "assets/1d19c79eb687.webp",
+      "Capital Hall": "assets/244cb0a1ab2f.png", "Clan Castle": "assets/96548d7fc272.webp", "Clock Tower": "assets/58390684b35f.webp",
+      "Crafting Station": "assets/2e46055680b0.webp", "Crusher": "assets/7f2ad264f2e7.webp", "Dark Barracks": "assets/4d265342b124.webp",
+      "Dark Elixir Drill": "assets/3ca40ebb997c.png", "Dark Elixir Storage": "assets/7486038fad37.webp", "Dark Spell Factory": "assets/1b7c5db8f9da.webp",
+      "Double Cannon": "assets/44a21188ed32.webp", "Dragon": "assets/f84e25d7561e.webp", "Dragon Rider": "assets/1407fbe61e10.webp",
+      "Druid": "assets/d8a3ae6f4124.webp", "Eagle Artillery": "assets/6d7ab597fd5c.webp", "Electro Dragon": "assets/0db994be2493.webp",
+      "Electro Titan": "assets/0cad4e01c3f2.webp", "Electrofire Wizard": "assets/a3db2ce53504.webp", "Elixir Collector": "assets/108d9ded8e96.webp",
+      "Elixir Storage": "assets/e92f403b2a0c.webp", "Firecracker Tower": "assets/c0b6c19d2e04.webp", "Firespitter": "assets/16237fdbad6c.webp",
+      "Flame Flinger": "assets/d433032934dd.webp", "Furnace": "assets/ade1247759cd.webp", "Gem Mine": "assets/1b2b6d2abcc6.webp",
+      "Giant": "assets/05180a88cd53.webp", "Giant Bomb": "assets/58f6f5e1fe7e.webp", "Giant Cannon": "assets/f9635fbcf31d.webp",
+      "Giga Bomb": "assets/197ea0d4b710.webp", "Goblin": "assets/b8dbfd1f4067.webp", "Gold Mine": "assets/a9613d4cd86b.webp",
+      "Gold Mine · Builder Base": "assets/e3b1731c8a01.webp", "Gold Storage": "assets/05664d152a56.webp", "Gold Storage · Builder Base": "assets/a481f44d2736.webp",
+      "Golem": "assets/7e95b138de78.webp", "Guard Post": "assets/2be3c9f2c6fe.webp", "Headhunter": "assets/be19eb3d2ada.webp",
+      "Healer": "assets/eb5d18583456.webp", "Helper Hut": "assets/f4d3c95c24c4.webp", "Hero Hall": "assets/49bea7812893.webp",
+      "Hidden Tesla": "assets/cf5efe67411c.webp", "Hidden Tesla · Builder Base": "assets/8bcfa10f78a7.webp", "Hog Glider": "assets/4fc494662e20.webp",
+      "Hog Rider": "assets/221fcb80aaf7.webp", "Ice Golem": "assets/34bb5bd44e50.webp", "Inferno Tower": "assets/bc39148a2a63.webp",
+      "Laboratory": "assets/157c9bde8755.webp", "Lava Hound": "assets/13d5725a37e6.webp", "Log Launcher": "assets/83c29c214005.webp",
+      "Logger": "assets/8581dff498ce.webp", "Longshot": "assets/c03cdbeda1be.webp", "Mega Tesla": "assets/c6997f586c17.webp",
+      "Meteor Golem": "assets/b78c93ceb13c.webp", "Miner": "assets/35498b26fa9d.webp", "Minion": "assets/6065aed32408.webp",
+      "Monolith": "assets/8922233ba08b.png", "Mortar": "assets/1ad14df33c82.webp", "Multi Mortar": "assets/764288f792de.webp",
+      "Multi-Archer Tower": "assets/93cb60a96c74.webp", "Multi-Gear Tower": "assets/43b7d7ba17d6.webp", "Night Witch": "assets/01be3d133973.webp",
+      "O.T.T.O's Outpost": "assets/2be3c9f2c6fe.webp", "P.E.K.K.A": "assets/d159e53482ec.png", "Pet House": "assets/7fa1d77b435f.webp",
+      "Power P.E.K.K.A": "assets/7ec8449b863a.webp", "Push Trap": "assets/3caefa79e848.webp", "Raged Barbarian": "assets/2f948c274a9b.webp",
+      "Revenge Tower": "assets/8d0ed564da6d.webp", "Ricochet Cannon": "assets/cad1c1b97c4b.webp", "Roaster": "assets/43beeae831b3.webp",
+      "Rocket Artillery": "assets/b36a399c1f9c.png", "Root Rider": "assets/d717b2bc43e6.webp", "Ruin Witch": "assets/39227f703c83.webp",
+      "Scattershot": "assets/ccadd73234c5.png", "Seeking Air Mine": "assets/b975af9d8b4a.webp", "Siege Barracks": "assets/525e57e16abc.webp",
+      "Skeleton Trap": "assets/63660c4d36df.webp", "Sky Wagon": "assets/a0a00b455909.webp", "Smasher": "assets/85c00151994d.webp",
+      "Sneaky Archer": "assets/107610779c7d.webp", "Sour Elixir Cauldron": "assets/d8c009a354ab.webp", "Spell Factory": "assets/92412b2a9ed9.webp",
+      "Spell Tower": "assets/6cdd026378ff.webp", "Spiky Tower": "assets/23836527d2fb.webp", "Spring Trap": "assets/b3a0a170b33a.webp",
+      "Squad Barracks": "assets/9c8cb5608e99.webp", "Star Laboratory": "assets/c9e7285a0056.webp", "Stone Slammer": "assets/14795bedc7f9.webp",
+      "Super Wizard Tower": "assets/b05e7b685e11.webp", "Thrower": "assets/25bf5306fc43.webp", "Tornado Trap": "assets/fe05d1868d4a.webp",
+      "Troop Launcher": "assets/509b0cfdc04e.webp", "Valkyrie": "assets/34e1f9907511.webp", "Wall": "assets/d50b8cc541da.webp",
+      "Wall Breaker": "assets/5565ee5c4e44.webp", "Wall Wrecker": "assets/d55846a76e51.webp", "Witch": "assets/8759d631f4c4.webp",
+      "Wizard": "assets/ef9f53af7fc1.webp", "Wizard Tower": "assets/266b1f25ca8b.webp", "Workshop": "assets/0ba3c65f5a0d.webp",
+      "X-Bow": "assets/41323319f35d.webp", "Yeti": "assets/1c223e3f444d.webp"
+    };
     function khcLevelImgFor(name, lvl){
       var e = LEVEL_IMG[name];
       if(!e || !lvl) return null;
       if(e[1].indexOf(lvl) < 0) return null;
-      return "assets/lvl/" + e[0] + "-" + lvl + ".webp";
+      if(name === "Town Hall") return "assets/town-hall-" + lvl + ".webp";
+      return LEVEL_BASE_IMG[name] || EXPORT_IMG[name] || null;
     }
     /* আইটেমের গ্লোবাল সর্বোচ্চ লেভেলের ছবি — LEVEL_IMG-তে ওই আইটেমের যেসব লেভেলের রেন্ডার আছে তার সবচেয়ে উঁচুটাই; লেভেল-ভিত্তিক রেন্ডারই না থাকলে null। (Mine-এর ক্যাটাগরি চিপ এখন অ্যাকাউন্টের TH-ক্যাপ অনুযায়ী ছবি বাছে — renderMxCards দেখো — তাই চিপে এটা আর লাগে না) */
     function khcTopLevelImgFor(name){
